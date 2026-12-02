@@ -1,0 +1,23 @@
+.eh { padding-top: 28px; }
+.eh-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.eh-head h1 { margin: 6px 0 8px; }
+.lead { max-width: 60ch; }
+.eh-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
+.eh-link { display: grid; gap: 2px; text-decoration: none; color: var(--text); padding: 16px; transition: border-color .15s, transform .15s; }
+.eh-link:hover { border-color: var(--orange); transform: translateY(-2px); }
+.eh-link span { font-size: 1.4rem; } .eh-link small { color: var(--muted); }
+.eh-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: start; }
+.m { font: 700 .72rem var(--mono); padding: 3px 7px; border-radius: 6px; }
+.m.get { background: rgba(60,207,142,.14); color: var(--ok); } .m.post { background: rgba(255,91,31,.15); color: var(--orange-2); }
+.m.put, .m.patch { background: rgba(245,185,66,.14); color: var(--warn); } .m.del { background: rgba(255,93,93,.14); color: var(--bad); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.chk { display: inline-flex; gap: 6px; align-items: center; margin: 0 14px 12px 0; font-size: .9rem; color: var(--soft); }
+.eh-url { color: var(--orange-2); word-break: break-all; margin: 12px 0 6px; }
+.eh-out { background: #121110; border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-height: 300px; overflow: auto; margin: 0; color: var(--soft); }
+.eh-h { margin: 26px 0 12px; }
+.eh-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.ev { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 8px; }
+.ev h3 { font-size: 1rem; line-height: 1.3; }
+.ev p { margin: 0; color: var(--muted); font-size: .86rem; }
+.seatbar { height: 7px; background: var(--raise); border-radius: 9px; overflow: hidden; } .seatbar span { display: block; height: 100%; background: var(--orange); }
+@media (max-width: 900px) { .eh-links { grid-template-columns: 1fr 1fr; } .eh-grid { grid-template-columns: 1fr; } }

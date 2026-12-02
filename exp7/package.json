@@ -1,0 +1,17 @@
+{
+  "name": "daksh-exp7-eventhub-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exp 7 — EventHub: RESTful API with OpenAPI (Swagger) docs and Postman / Newman tests (Daksh Gautam)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "postman:build": "node postman/build-collection.mjs",
+    "test:postman": "newman run postman/EventHub.postman_collection.json -e postman/EventHub.postman_environment.json"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "express": "^5.3.0", "mongoose": "^9.13.1", "swagger-ui-express": "^5.0.1" },
+  "optionalDependencies": { "mongodb-memory-server": "^11.4.0" },
+  "devDependencies": { "newman": "^6.2.1" }
+}

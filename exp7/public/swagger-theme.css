@@ -1,0 +1,13 @@
+/* Swagger UI recoloured with the DAKSH.DEV brand */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap");
+@import url("/brand.css");
+body { background: #f6f3ec; }
+.swagger-ui .topbar { display: none; }
+.swagger-ui, .swagger-ui .info .title, .swagger-ui .opblock-tag { font-family: "Archivo", system-ui, sans-serif; }
+.swagger-ui .info .title { color: #1b1a18; font-weight: 900; }
+.swagger-ui .info a { color: #ff5b1f; }
+.swagger-ui .btn.execute { background: #ff5b1f; border-color: #ff5b1f; color: #1b1a18; }
+.swagger-ui .opblock.opblock-post { border-color: #ff5b1f; background: rgba(255, 91, 31, .06); }
+.swagger-ui .opblock.opblock-post .opblock-summary-method { background: #ff5b1f; }
+.swagger-ui .scheme-container { box-shadow: none; background: transparent; }
+.dk-bar { position: sticky; top: 0; z-index: 50; }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EventHub API | Daksh Gautam</title>
+  <meta name="description" content="EventHub — REST API for college events with Swagger docs and Postman tests. Experiment 7 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-exp="7" data-exp-title="REST API · Postman · OpenAPI Docs">
+  <main class="wrap eh">
+    <header class="eh-head">
+      <div>
+        <p class="dk-eyebrow">REST API · v1.0.0</p>
+        <h1>Event<em>Hub</em> API</h1>
+        <p class="muted lead">A REST API for college club events — documented with OpenAPI (written with AI help) and tested with a Postman collection. Built by Daksh Gautam.</p>
+      </div>
+      <span class="pill" data-api>checking…</span>
+    </header>
+
+    <section class="eh-links">
+      <a class="card eh-link" href="/api-docs"><span>📘</span><b>Swagger UI</b><small>Interactive docs for every endpoint</small></a>
+      <a class="card eh-link" href="/api/openapi.json"><span>🧾</span><b>OpenAPI 3.0 JSON</b><small>Raw machine-readable spec</small></a>
+      <a class="card eh-link" href="/postman/EventHub.postman_collection.json" download><span>🧪</span><b>Postman collection</b><small>18 requests with tests</small></a>
+      <a class="card eh-link" href="/postman/newman-report.txt"><span>✅</span><b>Newman report</b><small>Last automated test run</small></a>
+    </section>
+
+    <div class="eh-grid">
+      <section class="card">
+        <h2 class="h3">Endpoints</h2>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>Method</th><th>Route</th><th>Purpose</th><th>Success</th><th>Errors</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m get">GET</span></td><td class="mono">/api/health</td><td>API + DB status</td><td>200</td><td>—</td></tr>
+            <tr><td><span class="m get">GET</span></td><td class="mono">/api/events</td><td>List · search · filter · sort · page</td><td>200</td><td>400</td></tr>
+            <tr><td><span class="m post">POST</span></td><td class="mono">/api/events</td><td>Create event</td><td>201 + Location</td><td>400 · 409</td></tr>
+            <tr><td><span class="m get">GET</span></td><td class="mono">/api/events/:id</td><td>Read one</td><td>200</td><td>400 · 404</td></tr>
+            <tr><td><span class="m put">PUT</span></td><td class="mono">/api/events/:id</td><td>Replace</td><td>200</td><td>400 · 404 · 409</td></tr>
+            <tr><td><span class="m patch">PATCH</span></td><td class="mono">/api/events/:id</td><td>Update fields</td><td>200</td><td>400 · 404</td></tr>
+            <tr><td><span class="m post">POST</span></td><td class="mono">/api/events/:id/register</td><td>Book a seat</td><td>200</td><td>404 · 409 · 410</td></tr>
+            <tr><td><span class="m del">DELETE</span></td><td class="mono">/api/events/:id</td><td>Delete</td><td>204</td><td>400 · 404</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="card">
+        <h2 class="h3">Live request</h2>
+        <p class="muted small">Build a GET /api/events request and see the real JSON.</p>
+        <form class="eh-try" data-try>
+          <div class="row2">
+            <div class="field"><label for="t-cat">Category</label><select id="t-cat" name="category"><option value="">Any</option><option>Tech</option><option>Workshop</option><option>Talk</option><option>Cultural</option><option>Sports</option></select></div>
+            <div class="field"><label for="t-sort">Sort</label><select id="t-sort" name="sort"><option value="date">date</option><option value="-date">-date</option><option value="fee">fee</option><option value="seats">seats</option><option value="title">title</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="t-search">Search</label><input id="t-search" name="search" placeholder="git, mern…" /></div>
+            <div class="field"><label for="t-limit">Limit</label><input id="t-limit" name="limit" type="number" value="3" /></div>
+          </div>
+          <label class="chk"><input type="checkbox" name="upcoming" value="true" checked /> upcoming only</label>
+          <label class="chk"><input type="checkbox" name="free" value="true" /> free only</label>
+          <button class="btn btn-primary btn-block">Send</button>
+        </form>
+        <p class="mono small eh-url" data-url></p>
+        <pre class="mono small eh-out" data-out>{ }</pre>
+      </section>
+    </div>
+
+    <section>
+      <h2 class="h3 eh-h">Upcoming events</h2>
+      <div class="eh-events" data-events></div>
+    </section>
+  </main>
+  <script src="brand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

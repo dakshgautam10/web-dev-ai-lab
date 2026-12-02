@@ -1,0 +1,125 @@
+(node:4100) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+EventHub API — Exp 7 (Daksh Gautam)
+
+Folder 1. Health
+Sub-folder Health check
+  GET http://localhost:4107/api/health [200 OK, 336B, 35ms]
+  Pass  status is 200
+  Pass  response is JSON
+  Pass  db connected
+  Pass  author is Daksh Gautam
+
+Folder 2. Read
+Sub-folder List events
+  GET http://localhost:4107/api/events?limit=5 [200 OK, 1.92kB, 12ms]
+  Pass  status is 200
+  Pass  response is JSON
+  Pass  has data + meta
+  Pass  limit respected
+
+Sub-folder Invalid limit → 400
+  GET http://localhost:4107/api/events?limit=500 [400 Bad Request, 317B, 4ms]
+  Pass  status is 400
+  Pass  explains limit
+
+Sub-folder Free events only
+  GET http://localhost:4107/api/events?free=true [200 OK, 1.91kB, 10ms]
+  Pass  status is 200
+  Pass  every event is free
+
+Sub-folder Sort by fee
+  GET http://localhost:4107/api/events?sort=fee&limit=50 [200 OK, 2.57kB, 10ms]
+  Pass  status is 200
+  Pass  fees ascending
+
+Sub-folder Search "git"
+  GET http://localhost:4107/api/events?search=git [200 OK, 610B, 8ms]
+  Pass  status is 200
+  Pass  matches title, club or tag
+
+Folder 3. Create
+Sub-folder Create event
+  POST http://localhost:4107/api/events [201 Created, 599B, 27ms]
+  Pass  status is 201
+  Pass  Location header
+  Pass  starts with 0 registered
+
+Sub-folder Duplicate → 409
+  POST http://localhost:4107/api/events [409 Conflict, 283B, 10ms]
+  Pass  status is 409
+
+Sub-folder Invalid body → 400
+  POST http://localhost:4107/api/events [400 Bad Request, 509B, 5ms]
+  Pass  status is 400
+  Pass  per-field details
+
+Folder 4. Read one
+Sub-folder Get created event
+  GET http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed [200 OK, 546B, 7ms]
+  Pass  status is 200
+  Pass  same id
+
+Sub-folder Malformed id → 400
+  GET http://localhost:4107/api/events/not-an-id [400 Bad Request, 249B, 2ms]
+  Pass  status is 400
+
+Sub-folder Unknown id → 404
+  GET http://localhost:4107/api/events/000000000000000000000000 [404 Not Found, 246B, 5ms]
+  Pass  status is 404
+
+Folder 5. Update
+Sub-folder Replace (PUT)
+  PUT http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed [200 OK, 542B, 9ms]
+  Pass  status is 200
+  Pass  venue replaced
+
+Sub-folder Partial update (PATCH)
+  PATCH http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed [200 OK, 543B, 14ms]
+  Pass  status is 200
+  Pass  fee changed, venue kept
+
+Folder 6. Bookings
+Sub-folder Book a seat
+  POST http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed/register [200 OK, 591B, 12ms]
+  Pass  status is 200
+  Pass  2 seats left
+
+Sub-folder Book until full → 409
+  POST http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed/register [200 OK, 591B, 10ms]
+  POST http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed/register [200 OK, 591B, 11ms]
+  POST http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed/register [409 Conflict, 243B, 7ms]
+  Pass  status is 409
+  Pass  says full
+
+Folder 7. Delete
+Sub-folder Delete event
+  DELETE http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed [204 No Content, 111B, 6ms]
+  Pass  status is 204
+  Pass  empty body
+
+Sub-folder Get deleted → 404
+  GET http://localhost:4107/api/events/6b0f9b83391c00505e4be3ed [404 Not Found, 246B, 7ms]
+  Pass  status is 404
+
+----------------------------------------------------------------
+|                         |         executed |          failed |
+--------------------------+------------------+------------------
+|              iterations |                1 |               0 |
+--------------------------+------------------+------------------
+|                requests |               20 |               0 |
+--------------------------+------------------+------------------
+|            test-scripts |               18 |               0 |
+--------------------------+------------------+------------------
+|      prerequest-scripts |               19 |               0 |
+--------------------------+------------------+------------------
+|              assertions |               37 |               0 |
+----------------------------------------------------------------
+| total run duration: 1770ms                                   |
+----------------------------------------------------------------
+| total data received: 9.25kB (approx)                         |
+----------------------------------------------------------------
+| average response time: 10ms [min: 2ms, max: 35ms, s.d.: 7ms] |
+----------------------------------------------------------------
