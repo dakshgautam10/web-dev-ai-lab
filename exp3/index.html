@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BunkMeter — attendance tracker | Daksh Gautam</title>
+  <meta name="description" content="BunkMeter: a subject-wise attendance tracker that tells you how many classes you can skip. JavaScript DOM experiment by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-exp="3" data-exp-title="JavaScript & DOM Manipulation">
+  <main class="wrap bm">
+    <header class="bm-head">
+      <div>
+        <p class="dk-eyebrow" data-date>—</p>
+        <h1>Bunk<em>Meter</em></h1>
+        <p class="muted" data-greet>Hey Daksh 👋</p>
+      </div>
+      <div class="bm-ring card" aria-live="polite">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="track" /><circle cx="60" cy="60" r="50" class="value" data-ring /></svg>
+        <div class="bm-ring-text"><strong data-overall>0%</strong><span>overall</span></div>
+        <p class="small muted" data-overall-note>Add a subject to start</p>
+      </div>
+    </header>
+
+    <section class="bm-controls card">
+      <form class="bm-add" data-add-form novalidate>
+        <div class="field"><label for="sub-name">Subject</label><input id="sub-name" data-name placeholder="e.g. Operating Systems" maxlength="40" autocomplete="off" /></div>
+        <div class="field"><label for="sub-att">Attended</label><input id="sub-att" data-att type="number" min="0" max="300" value="0" /></div>
+        <div class="field"><label for="sub-tot">Held</label><input id="sub-tot" data-tot type="number" min="0" max="300" value="0" /></div>
+        <button class="btn btn-primary" type="submit">+ Add subject</button>
+        <p class="err bm-err" data-add-err role="alert"></p>
+      </form>
+      <div class="bm-target">
+        <label for="target" class="label">Minimum attendance: <b data-target-val>75%</b></label>
+        <input id="target" type="range" min="50" max="95" step="5" value="75" data-target />
+      </div>
+    </section>
+
+    <section class="bm-toolbar">
+      <div class="bm-filters" role="tablist" aria-label="Filter subjects">
+        <button class="chip is-on" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="chip" data-filter="safe" role="tab" aria-selected="false">Safe</button>
+        <button class="chip" data-filter="danger" role="tab" aria-selected="false">In danger</button>
+      </div>
+      <input type="search" data-search placeholder="Search subject…  ( / )" aria-label="Search subjects" />
+      <button class="btn btn-ghost btn-sm" data-undo disabled title="Ctrl+Z">↶ Undo</button>
+    </section>
+
+    <section class="bm-grid" data-list aria-live="polite"></section>
+    <p class="bm-empty muted" data-empty hidden>No subjects here yet.</p>
+
+    <section class="card bm-log">
+      <div class="card-head"><h2 class="h3">Today's log</h2><button class="btn btn-ghost btn-sm" data-reset>Reset all</button></div>
+      <ol data-log class="mono small"></ol>
+    </section>
+  </main>
+
+  <template id="t-subject">
+    <article class="bm-card card">
+      <div class="bm-card-top">
+        <h3 data-s-name></h3>
+        <button class="icon" data-act="delete" aria-label="Delete subject">✕</button>
+      </div>
+      <p class="bm-pct"><strong data-s-pct></strong><span class="mono small" data-s-count></span></p>
+      <div class="bm-bar"><span data-s-bar></span><i data-s-target></i></div>
+      <p class="bm-verdict" data-s-verdict></p>
+      <div class="bm-actions">
+        <button class="btn btn-primary btn-sm" data-act="present">✓ Present</button>
+        <button class="btn btn-ghost btn-sm" data-act="absent">✗ Absent</button>
+      </div>
+    </article>
+  </template>
+
+  <div class="toasts" data-toasts aria-live="polite"></div>
+  <script src="brand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
