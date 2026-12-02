@@ -1,0 +1,17 @@
+{
+  "name": "daksh-exp8-resultdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exp 8 — ResultDesk: database-driven Student Management System with AI-assisted debugging and optimization (Daksh Gautam)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-reporter=spec \"tests/*.test.mjs\"",
+    "debug:report": "node debugging/run-before-after.mjs",
+    "bench": "node bench/benchmark.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "express": "^5.3.0", "mongoose": "^9.13.1" },
+  "optionalDependencies": { "mongodb-memory-server": "^11.4.0" }
+}

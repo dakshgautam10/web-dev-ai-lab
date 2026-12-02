@@ -1,0 +1,187 @@
+✔ happy path: list returns data + meta (2440.1077ms)
+✖ BUG 1: SGPA uses grade points × credits (not average marks ÷ 10) (38.1735ms)
+✖ BUG 2: malformed id returns 400 JSON (not a 500 crash) (5.9689ms)
+✖ BUG 3: duplicate roll number returns 409 with a clear message (7.5643ms)
+✖ BUG 4: special characters in search do not crash the server (4.3432ms)
+✖ BUG 5: GET /stats reaches the stats handler (3.2291ms)
+✖ BUG 6: limit is capped at 50 (7.7553ms)
+✖ BUG 7: page 1 starts with the first record (17.2769ms)
+✖ BUG 8: PATCH validates marks (internal 45 > max 30 is rejected) (7.3408ms)
+✖ delete returns 204 and the student is gone (404) (13.0156ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 1
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3183.1677
+
+✖ failing tests:
+
+test at tests\api.test.mjs:42:1
+✖ BUG 1: SGPA uses grade points × credits (not average marks ÷ 10) (38.1735ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6.9 !== 9
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:47:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6.9,
+    expected: 9,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:50:1
+✖ BUG 2: malformed id returns 400 JSON (not a 500 crash) (5.9689ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:52:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:55:1
+✖ BUG 3: duplicate roll number returns 409 with a clear message (7.5643ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:57:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:60:1
+✖ BUG 4: special characters in search do not crash the server (4.3432ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:62:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:65:1
+✖ BUG 5: GET /stats reaches the stats handler (3.2291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:67:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:70:1
+✖ BUG 6: limit is capped at 50 (7.7553ms)
+  AssertionError [ERR_ASSERTION]: limit was 100000
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:72:39)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:75:1
+✖ BUG 7: page 1 starts with the first record (17.2769ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '6b0f9c88bc6fb45b76bdb45a',
+  +   '6b0f9c88bc6fb45b76bdb434',
+  +   '6b0f9c88bc6fb45b76bdb459'
+  -   '6b0f9c88bc6fb45b76bdb445',
+  -   '6b0f9c88bc6fb45b76bdb44a',
+  -   '6b0f9c87bc6fb45b76bdb429'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:78:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '6b0f9c88bc6fb45b76bdb45a', '6b0f9c88bc6fb45b76bdb434', '6b0f9c88bc6fb45b76bdb459' ],
+    expected: [ '6b0f9c88bc6fb45b76bdb445', '6b0f9c88bc6fb45b76bdb44a', '6b0f9c87bc6fb45b76bdb429' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:81:1
+✖ BUG 8: PATCH validates marks (internal 45 > max 30 is rejected) (7.3408ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:84:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:87:1
+✖ delete returns 204 and the student is gone (404) (13.0156ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp8/tests/api.test.mjs:90:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

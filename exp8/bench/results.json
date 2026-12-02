@@ -1,0 +1,110 @@
+{
+  "when": "2/12/2026, 9:51:23 am",
+  "N": 20000,
+  "rows": [
+    {
+      "opt": "OPT 1 — index",
+      "query": "Top 5 CSE students by SGPA",
+      "before": {
+        "ms": 15.34,
+        "plan": "SORT→COLLSCAN",
+        "docs": 20000
+      },
+      "after": {
+        "ms": 1.23,
+        "plan": "LIMIT→FETCH→IXSCAN",
+        "docs": 5
+      }
+    },
+    {
+      "opt": "OPT 1 — index",
+      "query": "Find one student by roll number",
+      "before": {
+        "ms": 10.62,
+        "plan": "LIMIT→COLLSCAN",
+        "docs": 16201
+      },
+      "after": {
+        "ms": 0.85,
+        "plan": "EXPRESS_IXSCAN",
+        "docs": 1
+      }
+    },
+    {
+      "opt": "OPT 1 — index",
+      "query": "Students with a backlog, lowest SGPA first (20)",
+      "before": {
+        "ms": 14.93,
+        "plan": "SORT→COLLSCAN",
+        "docs": 20000
+      },
+      "after": {
+        "ms": 1.4,
+        "plan": "LIMIT→FETCH→IXSCAN",
+        "docs": 20
+      }
+    },
+    {
+      "opt": "OPT 1 — index",
+      "query": "Semester 5 IT class list (20)",
+      "before": {
+        "ms": 1.44,
+        "plan": "LIMIT→COLLSCAN",
+        "docs": 197
+      },
+      "after": {
+        "ms": 1.66,
+        "plan": "LIMIT→FETCH→IXSCAN",
+        "docs": 20
+      }
+    },
+    {
+      "opt": "OPT 2 — .lean()",
+      "query": "Read 1,000 students (read-only list)",
+      "before": {
+        "ms": 19.98,
+        "plan": "Mongoose documents"
+      },
+      "after": {
+        "ms": 13.6,
+        "plan": "plain objects"
+      }
+    },
+    {
+      "opt": "OPT 3 — projection",
+      "query": "Read 1,000 students, list columns only",
+      "before": {
+        "ms": 13.7,
+        "plan": "all fields incl. marks"
+      },
+      "after": {
+        "ms": 5.9,
+        "plan": "5 fields"
+      }
+    },
+    {
+      "opt": "OPT 4 — Promise.all",
+      "query": "Page of results + total count",
+      "before": {
+        "ms": 11.3,
+        "plan": "one after the other"
+      },
+      "after": {
+        "ms": 10.3,
+        "plan": "in parallel"
+      }
+    },
+    {
+      "opt": "OPT 5 — aggregation",
+      "query": "Branch-wise count + average SGPA (20,000 students)",
+      "before": {
+        "ms": 294.05,
+        "plan": "load all into Node.js"
+      },
+      "after": {
+        "ms": 16.36,
+        "plan": "$group in MongoDB"
+      }
+    }
+  ]
+}

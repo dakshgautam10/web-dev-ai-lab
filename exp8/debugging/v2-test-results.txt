@@ -1,0 +1,25 @@
+
+> daksh-exp8-resultdesk@1.0.0 test
+> node --test --test-reporter=spec "tests/*.test.mjs"
+
+✔ happy path: list returns data + meta (2213.0707ms)
+✔ BUG 1: SGPA uses grade points × credits (not average marks ÷ 10) (35.4224ms)
+✔ BUG 2: malformed id returns 400 JSON (not a 500 crash) (4.3928ms)
+✔ BUG 3: duplicate roll number returns 409 with a clear message (8.2898ms)
+✔ BUG 4: special characters in search do not crash the server (8.6619ms)
+✔ BUG 5: GET /stats reaches the stats handler (12.2154ms)
+✔ BUG 6: limit is capped at 50 (8.8261ms)
+✔ BUG 7: page 1 starts with the first record (12.8578ms)
+✔ BUG 8: PATCH validates marks (internal 45 > max 30 is rejected) (9.7678ms)
+✔ delete returns 204 and the student is gone (404) (11.5162ms)
+✔ grade boundaries (1.8311ms)
+✔ SGPA is credit-weighted (0.2959ms)
+✔ backlog when any subject is F (0.2017ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2927.6778

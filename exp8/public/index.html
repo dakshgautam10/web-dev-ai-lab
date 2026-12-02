@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResultDesk — Student Management | Daksh Gautam</title>
+  <meta name="description" content="ResultDesk: Student Management System with marks and SGPA — MongoDB + Express with AI-assisted debugging and optimization. Experiment 8 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-exp="8" data-exp-title="Student Management · Debugging & Optimization">
+  <main class="wrap rd">
+    <header class="rd-head">
+      <div><p class="dk-eyebrow">Student Management System</p><h1>Result<em>Desk</em></h1>
+        <p class="muted">Students, subject marks and SGPA — MongoDB + Express, debugged and optimized with AI.</p></div>
+      <span class="pill" data-api>checking…</span>
+    </header>
+
+    <section class="rd-stats" data-stats></section>
+
+    <div class="rd-top">
+      <section class="card"><div class="card-head"><h2 class="h3">Branch-wise average SGPA</h2><span class="tag ok">$group aggregation</span></div><div class="rd-bars" data-bars></div></section>
+      <section class="card"><div class="card-head"><h2 class="h3">Toppers</h2><select data-top-branch aria-label="Branch"><option value="">All</option><option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>CE</option></select></div><ol class="rd-top5" data-toppers></ol></section>
+    </div>
+
+    <div class="rd-main">
+      <section class="card">
+        <div class="card-head"><h2 class="h3">Students</h2><span class="muted small" data-count></span></div>
+        <div class="rd-filters">
+          <input type="search" data-search placeholder="Name, roll no or email…" aria-label="Search" />
+          <select data-branch aria-label="Branch"><option value="">All branches</option><option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>CE</option></select>
+          <select data-sem aria-label="Semester"><option value="">All sems</option><option>5</option><option>6</option></select>
+          <select data-sort aria-label="Sort"><option value="name">Name</option><option value="roll">Roll no</option><option value="-sgpa">SGPA high→low</option><option value="sgpa">SGPA low→high</option></select>
+          <label class="chk"><input type="checkbox" data-backlog /> backlogs only</label>
+        </div>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Roll no</th><th>Name</th><th>Branch</th><th>Sem</th><th>SGPA</th><th></th></tr></thead><tbody data-rows></tbody></table></div>
+        <nav class="rd-pager" data-pager></nav>
+      </section>
+
+      <aside class="rd-side">
+        <section class="card" data-detail hidden>
+          <div class="card-head"><h2 class="h3" data-d-name>—</h2><button class="btn btn-ghost btn-sm" data-d-close>✕</button></div>
+          <p class="muted small mono" data-d-meta></p>
+          <table class="data rd-marks"><thead><tr><th>Subject</th><th>Cr</th><th>Int</th><th>Ext</th><th>Grade</th></tr></thead><tbody data-d-marks></tbody></table>
+          <p class="rd-sgpa">SGPA <strong data-d-sgpa>—</strong></p>
+          <div class="rd-row"><button class="btn btn-ghost btn-sm" data-d-edit>Edit</button><button class="btn btn-danger btn-sm" data-d-del>Delete</button></div>
+        </section>
+
+        <form class="card" data-form novalidate>
+          <div class="card-head"><h2 class="h3" data-form-title>Add student</h2><button type="button" class="btn btn-ghost btn-sm" data-cancel hidden>Cancel</button></div>
+          <div class="field"><label for="s-name">Name</label><input id="s-name" name="name" /><p class="err" data-err="name"></p></div>
+          <div class="row2">
+            <div class="field"><label for="s-roll">Roll no</label><input id="s-roll" name="rollNo" placeholder="23BCON1234" /><p class="err" data-err="rollNo"></p></div>
+            <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" /><p class="err" data-err="email"></p></div>
+            <div class="field"><label for="s-branch">Branch</label><select id="s-branch" name="branch"><option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>CE</option></select></div>
+            <div class="field"><label for="s-sem">Semester</label><input id="s-sem" name="semester" type="number" min="1" max="8" value="5" /><p class="err" data-err="semester"></p></div>
+          </div>
+          <div class="rd-marks-in"><div class="label">Marks <span class="muted small">(internal /30 · external /70)</span></div><div data-mark-rows></div>
+            <button type="button" class="btn btn-ghost btn-sm" data-add-mark>+ subject</button><p class="err" data-err="marks"></p></div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary btn-block" data-submit>Save (POST)</button>
+        </form>
+
+        <section class="card">
+          <div class="card-head"><h2 class="h3">Query plan</h2><span class="tag">explain()</span></div>
+          <p class="muted small">How MongoDB runs the current table query.</p>
+          <dl class="rd-plan mono small" data-plan></dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div class="toasts" data-toasts aria-live="polite"></div>
+  <script src="brand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
