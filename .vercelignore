@@ -11,4 +11,5 @@
 /exp14/perf
 /exp14/lib
 !/scripts
+!/package.json
 !/vercel.json

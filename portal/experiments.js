@@ -1,7 +1,7 @@
 // Data for Daksh Gautam's lab portal — one entry per experiment.
 // kind: "static" (served from this site), "server" (own Render service), "docs" (repository), "external" (own site)
 // After deploying, only the URLs below need updating.
-const GH = 'https://github.com/DAKSH_GITHUB_USERNAME/web-dev-ai-lab/tree/main';
+const GH = 'https://github.com/dakshgautam10/web-dev-ai-lab/tree/main';
 // On the live site the server apps are on Render; when the portal is opened on this laptop
 // (localhost) the cards point to the local servers started by `npm start` in the lab folder.
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
@@ -46,7 +46,7 @@ window.EXPERIMENTS = [
     url: R('posterlab'), tags: ['Text-to-image', 'Canvas', 'Captions'],
     about: 'AI paints a poster background, the browser adds event details on a canvas, and AI writes the Instagram caption and hashtags.' },
   { n: 13, title: 'Deployment & Version Control', name: 'GitHub + Vercel + Render', group: 'ship', kind: 'docs',
-    url: 'https://github.com/DAKSH_GITHUB_USERNAME/web-dev-ai-lab', tags: ['Git', 'GitHub Actions', 'Vercel', 'Render'],
+    url: 'https://github.com/dakshgautam10/web-dev-ai-lab', tags: ['Git', 'GitHub Actions', 'Vercel', 'Render'],
     about: 'The whole lab in one Git repository with CI. This portal and the static pages on Vercel, every server app on Render, data on MongoDB Atlas.',
     source: `${GH}/exp13` },
   { n: 14, title: 'Testing, Security & Performance', name: 'QA Report — HostelFix', group: 'ship', kind: 'static',

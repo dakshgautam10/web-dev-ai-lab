@@ -12,7 +12,7 @@ jobs:
       - name: Build the static portal
         run: node scripts/build-static.mjs
       - name: Syntax-check every server file
-        run: for f in exp*/server.js exp*/routes/*.js exp*/lib/*.js; do node --check "$f" || exit 1; done
+        run: for f in exp*/server.js exp*/routes/*.js exp*/lib/*.js exp*/models/*.js exp*/middleware/*.js exp*/docs/*.js scripts/*.mjs; do node --check "$f" || exit 1; done
       - name: Unit tests (SGPA logic, Exp 8)
         run: node --test exp8/tests/grades.test.mjs
       - name: Start an AI app in demo mode and check /api/health
