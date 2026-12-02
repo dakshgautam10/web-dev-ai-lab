@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>wDigAI — personal finance with AI | Daksh Gautam</title>
+  <meta name="description" content="wDigAI: AI-enabled full-stack personal finance manager — expenses, budgets and Gemini insights. Experiment 15 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/brand.css" />
+  <link rel="stylesheet" href="/theme.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body data-exp="15" data-exp-title="Complete AI-enabled Full-Stack App">
+  <header class="wd-nav" data-nav hidden>
+    <div class="wrap wd-nav-row">
+      <a class="dk-logo" href="#/dashboard">wDig<span>AI</span></a>
+      <nav class="wd-links" aria-label="Main">
+        <a href="#/dashboard" data-link="dashboard">Dashboard</a>
+        <a href="#/tx" data-link="tx">Transactions</a>
+        <a href="#/budgets" data-link="budgets">Budgets</a>
+        <a href="#/insights" data-link="insights">AI insights</a>
+      </nav>
+      <div class="wd-user"><input type="month" data-month aria-label="Month" /><span class="muted small" data-who></span><button class="btn btn-ghost btn-sm" data-logout>Log out</button></div>
+    </div>
+  </header>
+
+  <main class="wrap" data-root tabindex="-1"></main>
+  <div class="toasts" data-toasts aria-live="polite"></div>
+
+  <!-- ========== views ========== -->
+  <template id="v-auth">
+    <section class="wd-auth">
+      <div>
+        <span class="pill">💸 Personal finance · AI</span>
+        <h1>Know where your <em>money</em> goes.</h1>
+        <p class="lead muted">Track pocket money, stipend and spends. Set monthly budgets. Let AI spot patterns and suggest three small steps — every month.</p>
+        <ul class="wd-ticks"><li>🔐 bcrypt + JWT login</li><li>🗄️ MongoDB Atlas, aggregation summaries</li><li>✨ Gemini insights (only totals are shared)</li><li>☁️ Deployed on Render</li></ul>
+      </div>
+      <div class="card">
+        <div class="wd-tabs" role="tablist"><button class="is-on" data-tab="login" role="tab">Login</button><button data-tab="register" role="tab">Create account</button></div>
+        <form data-form="login" novalidate>
+          <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="username" /></div>
+          <div class="field"><label for="l-pass">Password</label><input id="l-pass" name="password" type="password" autocomplete="current-password" /></div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary btn-block">Log in</button>
+          <button type="button" class="btn btn-ghost btn-sm wd-demo" data-demo hidden>Use demo account (Daksh)</button>
+        </form>
+        <form data-form="register" novalidate hidden>
+          <div class="field"><label for="r-name">Name</label><input id="r-name" name="name" autocomplete="name" /><p class="err" data-err="name"></p></div>
+          <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" /><p class="err" data-err="email"></p></div>
+          <div class="field"><label for="r-pass">Password <span class="muted small">(8+ chars, a letter and a number)</span></label><input id="r-pass" name="password" type="password" autocomplete="new-password" /><p class="err" data-err="password"></p></div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary btn-block">Create account</button>
+        </form>
+      </div>
+    </section>
+  </template>
+
+  <template id="v-dashboard">
+    <section class="wd-page-head"><div><p class="dk-eyebrow" data-month-label></p><h1 class="h2" data-hello>Hello</h1></div><a class="btn btn-primary" href="#/tx">+ Add transaction</a></section>
+    <section class="wd-cards" data-cards></section>
+    <div class="wd-two">
+      <section class="card"><div class="card-head"><h2 class="h3">Spending by category</h2></div><div class="wd-cats" data-cats></div></section>
+      <section class="card"><div class="card-head"><h2 class="h3">Budgets</h2><a href="#/budgets" class="small">manage →</a></div><div class="wd-budgets" data-budgets></div></section>
+    </div>
+    <section class="card wd-daily-card"><div class="card-head"><h2 class="h3">Daily spending</h2></div><div class="wd-daily" data-daily></div></section>
+    <section class="card wd-ai-teaser"><div><h2 class="h3">✨ AI insights for this month</h2><p class="muted small">Gemini reads only your totals — never notes or personal details.</p></div><a class="btn btn-ghost" href="#/insights">Open</a></section>
+  </template>
+
+  <template id="v-tx">
+    <section class="wd-page-head"><h1 class="h2">Transactions</h1></section>
+    <div class="wd-tx">
+      <form class="card" data-txform novalidate>
+        <h2 class="h3" data-tx-title>Add transaction</h2>
+        <div class="wd-seg" role="radiogroup"><label><input type="radio" name="type" value="expense" checked /> Expense</label><label><input type="radio" name="type" value="income" /> Income</label></div>
+        <div class="row2">
+          <div class="field"><label for="t-amount">Amount (₹)</label><input id="t-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" /><p class="err" data-err="amount"></p></div>
+          <div class="field"><label for="t-date">Date</label><input id="t-date" name="date" type="date" /><p class="err" data-err="date"></p></div>
+        </div>
+        <div class="field"><label for="t-cat">Category</label><select id="t-cat" name="category"></select><p class="err" data-err="category"></p></div>
+        <div class="field"><label for="t-note">Note <span class="muted small">(optional)</span></label><input id="t-note" name="note" maxlength="80" /><p class="err" data-err="note"></p></div>
+        <p class="form-msg" data-msg role="alert"></p>
+        <div class="row2"><button class="btn btn-primary" data-tx-submit>Save</button><button type="button" class="btn btn-ghost" data-tx-cancel hidden>Cancel</button></div>
+      </form>
+      <section class="card">
+        <div class="wd-filters"><select data-f-type aria-label="Type"><option value="">All</option><option value="expense">Expenses</option><option value="income">Income</option></select><input type="search" data-f-search placeholder="Search notes…" aria-label="Search notes" /></div>
+        <ul class="wd-list" data-list></ul>
+      </section>
+    </div>
+  </template>
+
+  <template id="v-budgets">
+    <section class="wd-page-head"><div><h1 class="h2">Budgets</h1><p class="muted" data-month-label></p></div></section>
+    <div class="wd-two">
+      <form class="card" data-budgetform novalidate>
+        <h2 class="h3">Set a monthly limit</h2>
+        <div class="row2"><div class="field"><label for="b-cat">Category</label><select id="b-cat" name="category"></select></div><div class="field"><label for="b-limit">Limit (₹)</label><input id="b-limit" name="limit" type="number" min="100" step="50" /></div></div>
+        <p class="form-msg" data-msg role="alert"></p>
+        <button class="btn btn-primary btn-block">Save budget</button>
+      </form>
+      <section class="card"><h2 class="h3">This month</h2><div class="wd-budgets" data-budgets></div></section>
+    </div>
+  </template>
+
+  <template id="v-insights">
+    <section class="wd-page-head"><div><h1 class="h2">AI insights</h1><p class="muted" data-month-label></p></div><button class="btn btn-primary" data-gen>✨ Analyse this month</button></section>
+    <div class="wd-two">
+      <section class="card"><div class="card-head"><h2 class="h3">Latest</h2><span class="pill" data-ai-pill>…</span></div><div class="md" data-ai-out><p class="muted">Press <b>Analyse this month</b>. Only totals are sent to the AI.</p></div></section>
+      <section class="card"><h2 class="h3">Saved insights</h2><ul class="wd-hist" data-hist></ul></section>
+    </div>
+  </template>
+
+  <script src="/brand.js"></script>
+  <script src="/md.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
