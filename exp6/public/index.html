@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HostelFix — hostel complaints | Daksh Gautam</title>
+  <meta name="description" content="HostelFix: login, registration and role-based access (student / warden) with Express, MongoDB, bcrypt and JWT. Experiment 6 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-exp="6" data-exp-title="Authentication & Authorization · JWT + bcrypt">
+  <main class="wrap hf">
+    <!-- ===== logged out ===== -->
+    <section class="hf-auth" data-view="auth">
+      <div class="hf-intro">
+        <p class="dk-eyebrow">Hostel complaints, sorted</p>
+        <h1>Hostel<em>Fix</em></h1>
+        <p class="muted lead">Students raise complaints. The warden fixes them. Every request is checked with a signed JWT and the user's role.</p>
+        <ol class="hf-steps">
+          <li><b>Register</b> — password stored only as a bcrypt hash.</li>
+          <li><b>Login</b> — bcrypt compares, server signs a JWT valid for 1 hour.</li>
+          <li><b>Every request</b> sends <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+          <li><b>Role check</b> — only the warden can change status (403 for students).</li>
+        </ol>
+      </div>
+      <div class="card hf-card">
+        <div class="hf-tabs" role="tablist">
+          <button class="is-on" role="tab" aria-selected="true" data-tab="login">Login</button>
+          <button role="tab" aria-selected="false" data-tab="register">Register</button>
+        </div>
+        <form data-form="login" novalidate>
+          <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="username" /></div>
+          <div class="field"><label for="l-pass">Password</label><div class="pw"><input id="l-pass" name="password" type="password" autocomplete="current-password" /><button type="button" class="btn btn-ghost btn-sm" data-show>Show</button></div></div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary btn-block">Log in</button>
+          <div class="hf-demo"><span class="muted small">Demo:</span><button type="button" class="btn btn-ghost btn-sm" data-fill="daksh">Student (Daksh)</button><button type="button" class="btn btn-ghost btn-sm" data-fill="warden">Warden</button></div>
+        </form>
+        <form data-form="register" novalidate hidden>
+          <div class="field"><label for="r-name">Full name</label><input id="r-name" name="name" autocomplete="name" /><p class="err" data-err="name"></p></div>
+          <div class="row2">
+            <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" /><p class="err" data-err="email"></p></div>
+            <div class="field"><label for="r-room">Room</label><input id="r-room" name="room" placeholder="B-112" /><p class="err" data-err="room"></p></div>
+          </div>
+          <div class="field"><label for="r-pass">Password</label><input id="r-pass" name="password" type="password" autocomplete="new-password" /><div class="meter"><span data-meter></span></div><p class="err" data-err="password"></p></div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary btn-block">Create student account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== logged in ===== -->
+    <section data-view="app" hidden>
+      <header class="hf-top">
+        <div><p class="dk-eyebrow" data-role-label>—</p><h1 class="h2" data-hello>Hello</h1></div>
+        <div class="hf-who"><span class="pill" data-session>session —</span><button class="btn btn-ghost btn-sm" data-logout>Log out</button></div>
+      </header>
+
+      <!-- student -->
+      <div class="hf-grid" data-student hidden>
+        <form class="card" data-new novalidate>
+          <h2 class="h3">Raise a complaint</h2>
+          <div class="field"><label for="c-title">Title</label><input id="c-title" name="title" maxlength="80" placeholder="e.g. Fan not working" /><p class="err" data-err="title"></p></div>
+          <div class="row2">
+            <div class="field"><label for="c-cat">Category</label><select id="c-cat" name="category"></select><p class="err" data-err="category"></p></div>
+            <div class="field"><label for="c-pri">Priority</label><select id="c-pri" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+          </div>
+          <div class="field"><label for="c-desc">Describe the problem</label><textarea id="c-desc" name="description" rows="4" maxlength="500"></textarea><p class="err" data-err="description"></p></div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary btn-block">Submit complaint</button>
+        </form>
+        <section><h2 class="h3 hf-h">My complaints</h2><div class="hf-list" data-mine></div></section>
+      </div>
+
+      <!-- warden -->
+      <div data-warden hidden>
+        <section class="hf-stats" data-stats></section>
+        <div class="hf-filters"><select data-f-status aria-label="Status"><option value="">All statuses</option><option value="open">Open</option><option value="in-progress">In progress</option><option value="resolved">Resolved</option></select>
+          <select data-f-cat aria-label="Category"><option value="">All categories</option></select></div>
+        <div class="hf-list" data-all></div>
+        <section class="card hf-students"><h2 class="h3">Students</h2><div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>Room</th><th>Email</th><th>Complaints</th><th>Pending</th></tr></thead><tbody data-students></tbody></table></div></section>
+      </div>
+
+      <div class="hf-grid2">
+        <section class="card">
+          <h2 class="h3">Your JWT (decoded)</h2>
+          <p class="muted small">Header and payload are only Base64 — anyone can read them. The <b>signature</b> is what the server checks.</p>
+          <pre class="mono small hf-jwt" data-jwt></pre>
+        </section>
+        <section class="card">
+          <h2 class="h3">Try the access rules</h2>
+          <p class="muted small">Real requests, real status codes.</p>
+          <div class="hf-try">
+            <button class="btn btn-ghost btn-sm" data-try="me">GET /me (with token)</button>
+            <button class="btn btn-ghost btn-sm" data-try="noToken">GET /complaints (no token)</button>
+            <button class="btn btn-ghost btn-sm" data-try="students">GET /students (warden only)</button>
+            <button class="btn btn-ghost btn-sm" data-try="forged">Forged token</button>
+          </div>
+          <ol class="mono small hf-out" data-try-out></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div class="toasts" data-toasts aria-live="polite"></div>
+  <script src="brand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
