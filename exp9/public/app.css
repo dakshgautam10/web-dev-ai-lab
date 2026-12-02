@@ -1,0 +1,26 @@
+.cm { padding-top: 26px; }
+.cm-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 20px; }
+.cm-head h1 { margin: 6px 0 8px; } .cm-head p { max-width: 62ch; }
+.cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.cm-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.cm-modes button { border: 1px solid var(--line-2); background: var(--bg-2); color: var(--soft); border-radius: 12px; padding: 10px 6px; font: 700 .86rem var(--font); cursor: pointer; display: grid; gap: 2px; justify-items: center; }
+.cm-modes button span { font-size: 1.2rem; }
+.cm-modes button[aria-checked="true"] { border-color: var(--orange); color: var(--orange-2); background: rgba(255,91,31,.08); }
+.cm-opts { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.cm-opts .label { display: grid; gap: 4px; font-size: .8rem; }
+.cm-opts select { width: auto; padding: 7px 10px; }
+.cm-editor { display: grid; grid-template-columns: 38px 1fr; background: #121110; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
+.cm-editor:focus-within { border-color: var(--orange); }
+.cm-gutter { padding: 12px 6px; text-align: right; color: var(--dim); font-size: .8rem; line-height: 1.55; white-space: pre; user-select: none; overflow: hidden; background: #171614; }
+.cm-editor textarea { border: 0; border-radius: 0; background: transparent; min-height: 320px; font-size: .84rem; line-height: 1.55; padding: 12px; resize: vertical; white-space: pre; overflow-x: auto; tab-size: 2; }
+.cm-editor textarea:focus { box-shadow: none; }
+.cm-ex { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.cm-out { min-height: 420px; }
+.cm-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.md { font-size: .93rem; } .md blockquote { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--warn); }
+.skeleton { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--raise), var(--line-2), var(--raise)); background-size: 200% 100%; animation: sh 1.2s infinite; margin: 10px 0; }
+@keyframes sh { to { background-position: -200% 0; } }
+.cm-actions { margin: 10px 0; }
+.cm-h { margin-top: 18px; font-size: .95rem; }
+.cm-hist { padding-left: 18px; color: var(--muted); } .cm-hist button { background: none; border: 0; color: var(--soft); cursor: pointer; text-decoration: underline; font: inherit; padding: 0; }
+@media (max-width: 960px) { .cm-grid { grid-template-columns: 1fr; } }

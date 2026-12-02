@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodeMentor AI | Daksh Gautam</title>
+  <meta name="description" content="CodeMentor AI — explain, debug, comment, test and convert code with Gemini / OpenAI. Experiment 9 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-exp="9" data-exp-title="AI Text Generation · OpenAI / Gemini API">
+  <main class="wrap cm">
+    <header class="cm-head">
+      <div><p class="dk-eyebrow">AI code mentor</p><h1>Code<em>Mentor</em> AI</h1>
+        <p class="muted">Paste code. Get an explanation, a bug hunt, comments, tests or a translation — written by Gemini / OpenAI. The API key never leaves Daksh's server.</p></div>
+      <span class="pill" data-provider>…</span>
+    </header>
+
+    <div class="cm-grid">
+      <section class="card">
+        <div class="cm-modes" data-modes role="radiogroup" aria-label="Mode"></div>
+        <div class="cm-opts">
+          <label class="label">Language <select data-lang></select></label>
+          <label class="label" data-target-wrap hidden>Convert to <select data-target></select></label>
+          <label class="label">Level <select data-level><option value="beginner">Beginner</option><option value="placement">Placement prep</option></select></label>
+        </div>
+        <div class="cm-editor">
+          <div class="cm-gutter mono" data-gutter aria-hidden="true">1</div>
+          <textarea class="mono" data-code spellcheck="false" aria-label="Your code" placeholder="// paste your code here"></textarea>
+        </div>
+        <div class="cm-ex"><span class="muted small">Examples:</span>
+          <button class="btn btn-ghost btn-sm" data-ex="js">JS · find max</button>
+          <button class="btn btn-ghost btn-sm" data-ex="py">Python · binary search</button>
+          <button class="btn btn-ghost btn-sm" data-ex="buggy">JS · buggy loop</button>
+        </div>
+        <p class="err" data-err></p>
+        <button class="btn btn-primary btn-block" data-go>Ask CodeMentor <span class="mono small">Ctrl+Enter</span></button>
+      </section>
+
+      <section class="card cm-out">
+        <div class="card-head"><h2 class="h3">Answer</h2><div class="cm-tags" data-tags></div></div>
+        <div class="md" data-out><p class="muted">Pick a mode and press <b>Ask CodeMentor</b>.</p></div>
+        <div class="cm-actions"><button class="btn btn-ghost btn-sm" data-copy disabled>Copy</button></div>
+        <h3 class="cm-h">This session</h3>
+        <ol class="cm-hist small" data-hist></ol>
+      </section>
+    </div>
+  </main>
+  <script src="brand.js"></script>
+  <script src="md.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
