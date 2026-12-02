@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PitchCraft — AI career writer | Daksh Gautam</title>
+  <meta name="description" content="PitchCraft: AI content generation for cover letters, recruiter emails and LinkedIn posts. Experiment 11 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-exp="11" data-exp-title="AI Content Generation · Emails & Social Posts">
+  <main class="wrap pc">
+    <header class="pc-head">
+      <div><p class="dk-eyebrow">AI career writer</p><h1>Pitch<em>Craft</em></h1>
+        <p class="muted">Cover letters, recruiter emails, LinkedIn posts and resume bullets — written by AI from <b>your</b> real profile, never made-up facts.</p></div>
+      <span class="pill" data-provider>…</span>
+    </header>
+
+    <div class="pc-grid">
+      <section class="card">
+        <h2 class="h3">1 · What do you need?</h2>
+        <div class="pc-types" data-types role="radiogroup" aria-label="Content type"></div>
+        <div class="row2">
+          <div class="field"><label for="p-role">Role</label><input id="p-role" data-role value="Software Engineer Intern" maxlength="80" /></div>
+          <div class="field"><label for="p-company">Company</label><input id="p-company" data-company placeholder="e.g. Razorpay" maxlength="80" /></div>
+        </div>
+        <div class="field"><label for="p-notes">Job notes <span class="muted small">(optional — paste key points from the job post)</span></label><textarea id="p-notes" data-notes rows="2" maxlength="600"></textarea></div>
+        <div class="pc-pills"><span class="label">Tone</span><div data-tones></div></div>
+        <div class="pc-pills"><span class="label">Length</span><div data-lengths></div></div>
+
+        <details class="pc-profile" open>
+          <summary><h2 class="h3">2 · Your profile</h2><span class="muted small">pre-filled from Daksh's portfolio — edit freely</span></summary>
+          <div class="field"><label for="pr-name">Name</label><input id="pr-name" data-p="name" /></div>
+          <div class="field"><label for="pr-head">Headline</label><input id="pr-head" data-p="headline" /></div>
+          <div class="field"><label for="pr-high">Highlights (real facts only)</label><textarea id="pr-high" data-p="highlights" rows="4"></textarea></div>
+          <div class="field"><label for="pr-skills">Skills</label><input id="pr-skills" data-p="skills" /></div>
+        </details>
+        <p class="err" data-err></p>
+        <button class="btn btn-primary btn-block" data-go>✨ Write it</button>
+      </section>
+
+      <section class="card pc-out">
+        <div class="card-head"><h2 class="h3">3 · Result</h2><div class="pc-tags" data-tags></div></div>
+        <div class="pc-paper" data-paper><p class="muted">Your text will appear here.</p></div>
+        <textarea class="pc-edit mono" data-edit hidden aria-label="Edit text"></textarea>
+        <div class="pc-meta"><span class="muted small" data-count></span><button class="btn btn-ghost btn-sm" data-toggle-edit disabled>✏️ Edit</button></div>
+        <div class="pc-refine"><span class="label">Refine</span><div data-refines></div><button class="btn btn-ghost btn-sm" data-undo disabled>↶ Undo</button></div>
+        <div class="pc-actions"><button class="btn btn-ghost btn-sm" data-copy disabled>Copy</button><button class="btn btn-ghost btn-sm" data-download disabled>Download .txt</button></div>
+      </section>
+    </div>
+  </main>
+  <script src="brand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
