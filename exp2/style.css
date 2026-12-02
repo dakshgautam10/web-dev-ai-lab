@@ -1,0 +1,47 @@
+/* TeamUp — Bootstrap 5.3 dark theme re-coloured with the DAKSH.DEV brand (only overrides) */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #1b1a18; --bs-body-color: #f1ede4; --bs-body-font-family: "Archivo", system-ui, sans-serif;
+  --bs-secondary-color: #a39e93; --bs-border-color: #3d3a34; --bs-tertiary-bg: #26241f;
+  --bs-primary: #ff5b1f; --bs-primary-rgb: 255, 91, 31; --bs-link-color: #ff7a45; --bs-link-hover-color: #ff5b1f;
+  --bs-focus-ring-color: rgba(255, 91, 31, .3);
+}
+body { padding: 0; }
+.fw-black { font-weight: 900; letter-spacing: -.03em; }
+.text-orange { color: var(--orange); }
+.font-mono { font-family: var(--mono); }
+
+.tu-nav { background: rgba(27, 26, 24, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); top: 33px; }
+.tu-logo { font-weight: 900; color: var(--text) !important; } .tu-logo span { color: var(--orange); } .tu-logo i { color: var(--orange); }
+.nav-link.active { color: var(--orange) !important; }
+.tu-btn { --bs-btn-bg: #ff5b1f; --bs-btn-border-color: #ff5b1f; --bs-btn-color: #1b1a18; --bs-btn-hover-bg: #ff7a45; --bs-btn-hover-border-color: #ff7a45; --bs-btn-hover-color: #1b1a18; --bs-btn-active-bg: #e64e15; --bs-btn-active-color: #1b1a18; font-weight: 700; border-radius: 999px; padding-inline: 1.2rem; }
+.btn-outline-light, .btn-dark { border-radius: 999px; font-weight: 700; }
+.tu-badge { background: rgba(255, 91, 31, .15); color: #ff7a45; font-weight: 600; padding: .5em .9em; }
+
+.tu-hero { padding: 72px 0 56px; background: radial-gradient(ellipse at 80% 20%, rgba(255, 91, 31, .14), transparent 55%); }
+.tu-match { background: var(--panel); border: 1px solid var(--line) !important; border-radius: 22px; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
+.tu-members li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.tu-members li div { flex: 1; display: flex; flex-direction: column; line-height: 1.25; } .tu-members small { color: var(--muted); }
+.av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem var(--mono); background: var(--orange); color: var(--bg); }
+.av.a2 { background: #f5b942; } .av.a3 { background: #3ccf8e; } .av.a4 { background: #cfc9bd; }
+.tu-bar { background: var(--orange); }
+.tu-stat { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.tu-stat strong { display: block; font-size: 1.7rem; font-weight: 900; } .tu-stat span { color: var(--muted); font-size: .9rem; }
+
+.tu-alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+.tu-step { border-left: 2px solid var(--orange); padding: 4px 0 4px 18px; }
+.tu-step span { font: 700 .8rem var(--mono); color: var(--orange); } .tu-step p { color: var(--muted); margin: 6px 0 0; }
+.tu-feature { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; transition: transform .2s, border-color .2s; }
+.tu-feature:hover { transform: translateY(-4px); border-color: var(--orange); }
+.tu-feature i { font-size: 1.6rem; color: var(--orange); } .tu-feature p { color: var(--muted); }
+.tu-plan { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+.tu-plan-hot { border: 2px solid var(--orange); box-shadow: 0 20px 50px rgba(255, 91, 31, .15); }
+.tu-price { font-size: 2.2rem; font-weight: 900; margin: 8px 0 14px; } .tu-price small { font-size: .9rem; color: var(--muted); font-weight: 500; }
+.tu-plan li { padding: 4px 0; color: var(--soft); } .tu-plan li i { color: var(--orange); margin-right: 6px; }
+.tu-carousel { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 48px 72px 56px; }
+.tu-carousel blockquote p { font-size: clamp(1.1rem, 2.3vw, 1.45rem); font-weight: 600; } .tu-carousel footer { color: var(--muted); }
+.tu-acc { --bs-accordion-bg: var(--panel); --bs-accordion-active-bg: #2e2b26; --bs-accordion-active-color: #ff7a45; --bs-accordion-border-color: var(--line); --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba(255, 91, 31, .25); }
+.tu-cta { background: var(--orange); color: var(--bg); border-radius: 24px; padding: 34px 38px; }
+.tu-modal { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+.form-control, .form-select { background-color: var(--bg-2); border-color: var(--line-2); }
+.form-control:focus, .form-select:focus { border-color: var(--orange); box-shadow: 0 0 0 .2rem rgba(255, 91, 31, .2); background-color: var(--bg-2); }
+@media (max-width: 575.98px) { .tu-carousel { padding: 32px 26px 48px; } .tu-carousel .carousel-control-prev, .tu-carousel .carousel-control-next { display: none; } .tu-nav { top: 49px; } }
