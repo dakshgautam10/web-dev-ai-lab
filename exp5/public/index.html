@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lost &amp; Found Desk | Daksh Gautam</title>
+  <meta name="description" content="Campus Lost & Found Desk — CRUD app with Node.js, Express and MongoDB. Experiment 5 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-exp="5" data-exp-title="CRUD App · Node.js + Express + MongoDB">
+  <main class="wrap lf">
+    <header class="lf-head">
+      <div>
+        <p class="dk-eyebrow">Campus · Lost &amp; Found</p>
+        <h1>Lost something? <em>Found something?</em></h1>
+        <p class="muted">Post it here. Every action is a real HTTP request to Daksh's Express API and MongoDB.</p>
+      </div>
+      <span class="pill live" data-api>checking API…</span>
+    </header>
+
+    <section class="lf-stats" data-stats aria-label="Summary"></section>
+
+    <div class="lf-layout">
+      <section>
+        <div class="lf-tabs" role="tablist" aria-label="Type">
+          <button class="chip is-on" data-type="" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-type="lost" role="tab" aria-selected="false">🔍 Lost</button>
+          <button class="chip" data-type="found" role="tab" aria-selected="false">📦 Found</button>
+        </div>
+        <div class="lf-filters">
+          <input type="search" data-search placeholder="Search title, place or description…" aria-label="Search items" />
+          <select data-category aria-label="Category"><option value="">All categories</option></select>
+          <select data-status aria-label="Status"><option value="">Any status</option><option value="open">Open</option><option value="returned">Returned</option></select>
+          <select data-sort aria-label="Sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select>
+        </div>
+        <div class="lf-grid" data-grid aria-live="polite"></div>
+        <p class="muted lf-empty" data-empty hidden>No items match these filters.</p>
+        <nav class="lf-pager" data-pager aria-label="Pages"></nav>
+      </section>
+
+      <aside class="lf-side">
+        <form class="card" data-form novalidate>
+          <div class="card-head"><h2 class="h3" data-form-title>Report an item</h2><button type="button" class="btn btn-ghost btn-sm" data-cancel hidden>Cancel edit</button></div>
+          <div class="seg" role="radiogroup" aria-label="Lost or found">
+            <label><input type="radio" name="type" value="lost" checked /> I lost it</label>
+            <label><input type="radio" name="type" value="found" /> I found it</label>
+          </div>
+          <p class="err" data-err="type"></p>
+          <div class="field"><label for="f-title">What is it?</label><input id="f-title" name="title" maxlength="80" placeholder="e.g. Black earbuds case" /><p class="err" data-err="title"></p></div>
+          <div class="row2">
+            <div class="field"><label for="f-category">Category</label><select id="f-category" name="category"></select><p class="err" data-err="category"></p></div>
+            <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" /><p class="err" data-err="date"></p></div>
+          </div>
+          <div class="field"><label for="f-location">Where?</label><input id="f-location" name="location" maxlength="60" placeholder="e.g. Library 2nd floor" /><p class="err" data-err="location"></p></div>
+          <div class="field"><label for="f-desc">Details <span class="muted small">(optional)</span></label><textarea id="f-desc" name="description" rows="3" maxlength="300"></textarea><p class="err" data-err="description"></p></div>
+          <div class="row2">
+            <div class="field"><label for="f-cname">Your name</label><input id="f-cname" name="contactName" maxlength="50" /><p class="err" data-err="contactName"></p></div>
+            <div class="field"><label for="f-contact">Phone or email</label><input id="f-contact" name="contact" maxlength="80" /><p class="err" data-err="contact"></p></div>
+          </div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" data-submit>Post item</button>
+        </form>
+
+        <section class="card lf-log">
+          <div class="card-head"><h2 class="h3">HTTP request log</h2><span class="muted small">latest first</span></div>
+          <ol class="mono small" data-log></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div class="toasts" data-toasts aria-live="polite"></div>
+  <script src="brand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
