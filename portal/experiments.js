@@ -2,7 +2,11 @@
 // kind: "static" (served from this site), "server" (own Render service), "docs" (repository), "external" (own site)
 // After deploying, only the URLs below need updating.
 const GH = 'https://github.com/DAKSH_GITHUB_USERNAME/web-dev-ai-lab/tree/main';
-const R = (name) => `https://${name}-daksh.onrender.com`;
+// On the live site the server apps are on Render; when the portal is opened on this laptop
+// (localhost) the cards point to the local servers started by `npm start` in the lab folder.
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+const PORTS = { lostfound: 4105, hostelfix: 4106, eventhub: 4107, resultdesk: 4108, codementor: 4109, brewbyte: 4110, pitchcraft: 4111, posterlab: 4112, wdigai: 4115 };
+const R = (name) => (LOCAL ? `http://localhost:${PORTS[name]}` : `https://${name}-daksh.onrender.com`);
 
 window.EXPERIMENTS = [
   { n: 1, title: 'Personal Portfolio', name: 'DAKSH.DEV', group: 'frontend', kind: 'external',

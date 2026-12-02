@@ -1,0 +1,12 @@
+{
+  "name": "daksh-webdev-ai-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daksh Gautam — Web Development using AI lab (15 experiments)",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start-all.mjs",
+    "build": "node scripts/build-static.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
