@@ -1,0 +1,14 @@
+# Upload ONLY what the static portal needs (allow-list)
+/*
+!/portal
+!/shared
+!/exp2
+!/exp3
+!/exp4
+!/exp14
+/exp14/node_modules
+/exp14/tests
+/exp14/perf
+/exp14/lib
+!/scripts
+!/vercel.json

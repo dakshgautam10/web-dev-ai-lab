@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Dev using AI Lab — Daksh Gautam</title>
+  <meta name="description" content="All 15 experiments of the Web Development using AI lab by Daksh Gautam, B.Tech CSE, JECRC University — live in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/brand.css" />
+  <link rel="stylesheet" href="/theme.css" />
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+<body data-exp="1–15" data-exp-title="Web Development using AI Lab · 2026-27" data-no-foot="1">
+  <header class="hero wrap">
+    <div class="hero-text">
+      <p class="dk-eyebrow">DAKSH.DEV · lab portal</p>
+      <h1>15 experiments.<br /><em>Shipped.</em></h1>
+      <p class="lead">Every experiment of my <b>Web Development using AI</b> lab — from a Bootstrap landing page to a full-stack AI finance app. Each one is deployed, so you can open it and try it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wdigai-daksh.onrender.com" target="_blank" rel="noopener" data-final>Open the final project ↗</a>
+        <a class="btn btn-ghost" href="https://portfolio1-green-kappa.vercel.app/" target="_blank" rel="noopener">My portfolio</a>
+      </div>
+      <pre class="dk-code hero-code" aria-hidden="true"><span class="k">const</span> daksh = <span class="k">new</span> Developer();
+daksh.ship({ experiments: <span class="s">15</span>, ai: <span class="k">true</span> });</pre>
+    </div>
+    <ul class="hero-stats" aria-label="Lab summary">
+      <li><strong>15</strong><span>experiments</span></li>
+      <li><strong data-live-count>–</strong><span>servers online</span></li>
+      <li><strong>5</strong><span>AI apps</span></li>
+      <li><strong>2</strong><span>clouds · Vercel + Render</span></li>
+    </ul>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="toolbar">
+      <div class="chips" role="tablist" aria-label="Filter experiments" data-chips></div>
+      <button class="btn btn-ghost btn-sm" data-wake title="Free servers sleep when idle; this wakes them all">⏰ Wake all servers</button>
+    </div>
+    <p class="note">Server apps run on Render's free plan and sleep when idle — the first visit can take ~50 s. The dot turns green when a server is ready.</p>
+    <section class="grid" data-grid aria-live="polite"></section>
+  </main>
+
+  <footer class="dk-foot"><div class="wrap"><span>Designed &amp; built by <b>Daksh Gautam</b> · B.Tech CSE, JECRC University · Frontend on Vercel, servers on Render, data on MongoDB Atlas</span><span class="dk-sign" aria-hidden="true">Daksh</span></div></footer>
+
+  <template id="t-card">
+    <article class="card pcard">
+      <a class="thumb" target="_blank" rel="noopener"><img alt="" loading="lazy" width="640" height="400" /><span class="badge"></span></a>
+      <div class="body">
+        <div class="meta"><span class="num"></span><span class="status" data-status><i></i><b></b></span></div>
+        <h2></h2>
+        <p class="name"></p>
+        <p class="about"></p>
+        <ul class="tags"></ul>
+        <div class="url"><a class="url-text" target="_blank" rel="noopener"></a><button class="copy" type="button" aria-label="Copy link">📋</button></div>
+        <div class="links"><a class="open" target="_blank" rel="noopener"></a><a class="src" target="_blank" rel="noopener">Code</a></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/experiments.js"></script>
+  <script src="/brand.js"></script>
+  <script src="/portal.js"></script>
+</body>
+</html>
