@@ -1,0 +1,153 @@
+# Render Blueprint — Daksh Gautam's Web Development using AI lab
+# Every server experiment (Exp 5–12, 15) is its own free Node.js web service.
+# Render dashboard → New → Blueprint → pick this repository.
+# Secrets (MongoDB URI, Gemini key) are entered in the dashboard, never committed.
+services:
+  - type: web
+    name: wdigai-daksh
+    runtime: node
+    plan: free
+    rootDir: exp15
+    buildCommand: npm ci --omit=optional --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI   # MongoDB Atlas connection string — add in the dashboard
+        sync: false
+      - key: GEMINI_API_KEY   # add in the dashboard (never in this file)
+        sync: false
+  - type: web
+    name: lostfound-daksh
+    runtime: node
+    plan: free
+    rootDir: exp5
+    buildCommand: npm ci --omit=optional --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI   # same Atlas cluster as wDigAI; each app uses its own database name
+        fromService:
+          type: web
+          name: wdigai-daksh
+          envVarKey: MONGODB_URI
+  - type: web
+    name: hostelfix-daksh
+    runtime: node
+    plan: free
+    rootDir: exp6
+    buildCommand: npm ci --omit=optional --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI   # same Atlas cluster as wDigAI; each app uses its own database name
+        fromService:
+          type: web
+          name: wdigai-daksh
+          envVarKey: MONGODB_URI
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+  - type: web
+    name: eventhub-daksh
+    runtime: node
+    plan: free
+    rootDir: exp7
+    buildCommand: npm ci --omit=optional --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI   # same Atlas cluster as wDigAI; each app uses its own database name
+        fromService:
+          type: web
+          name: wdigai-daksh
+          envVarKey: MONGODB_URI
+  - type: web
+    name: resultdesk-daksh
+    runtime: node
+    plan: free
+    rootDir: exp8
+    buildCommand: npm ci --omit=optional --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI   # same Atlas cluster as wDigAI; each app uses its own database name
+        fromService:
+          type: web
+          name: wdigai-daksh
+          envVarKey: MONGODB_URI
+  - type: web
+    name: codementor-daksh
+    runtime: node
+    plan: free
+    rootDir: exp9
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_API_KEY   # add in the dashboard (never in this file)
+        sync: false
+  - type: web
+    name: brewbyte-daksh
+    runtime: node
+    plan: free
+    rootDir: exp10
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_API_KEY   # add in the dashboard (never in this file)
+        sync: false
+  - type: web
+    name: pitchcraft-daksh
+    runtime: node
+    plan: free
+    rootDir: exp11
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_API_KEY   # add in the dashboard (never in this file)
+        sync: false
+  - type: web
+    name: posterlab-daksh
+    runtime: node
+    plan: free
+    rootDir: exp12
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_API_KEY   # add in the dashboard (never in this file)
+        sync: false
