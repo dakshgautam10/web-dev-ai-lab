@@ -1,0 +1,29 @@
+/* HackSprint skin — "neon cyber": black, neon green + magenta, sharp corners, glow, grid floor */
+:root {
+  --bg: #05060a; --bg-2: #0a0d14; --panel: #0c1018; --panel-2: #111622; --raise: #18202f;
+  --line: #1c2536; --line-2: #2a3650; --text: #e6f1ff; --soft: #b5c4dc; --muted: #7d8ba3; --dim: #4a5670;
+  --orange: #39ff88; --orange-2: #7dffb0; --orange-ink: #031109; --ok: #39ff88; --warn: #ffd23f; --bad: #ff3b7f;
+  --code-bg: #04050a; --nav-bg: rgba(5, 6, 10, .9);
+  --bar-bg: #000; --bar-fg: #7d8ba3; --bar-strong: #fff; --bar-accent: #ff2bd6; --bar-line: #ff2bd6;
+  --radius: 2px; --radius-lg: 2px; --btn-radius: 0; --input-radius: 0;
+  --card-border: 1px solid #1f2b40; --card-shadow: 0 0 0 1px rgba(57, 255, 136, .04), 0 10px 30px rgba(0, 0, 0, .5);
+  --font: "Space Grotesk", system-ui, sans-serif; --h-font: "Space Grotesk", sans-serif; --h-weight: 700; --h-tracking: -.03em;
+  --mono: "Space Mono", ui-monospace, monospace;
+}
+body { background: radial-gradient(ellipse at 50% -10%, rgba(255, 43, 214, .16), transparent 55%), var(--bg); }
+.hs-hero { background: linear-gradient(transparent 60%, rgba(57, 255, 136, .06)), repeating-linear-gradient(90deg, rgba(57, 255, 136, .07) 0 1px, transparent 1px 60px), repeating-linear-gradient(rgba(57, 255, 136, .07) 0 1px, transparent 1px 60px); }
+h1 em, h2 em { color: var(--orange); text-shadow: 0 0 18px rgba(57, 255, 136, .7); }
+h1 { text-transform: uppercase; }
+.btn { text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.btn-primary { box-shadow: 0 0 22px rgba(57, 255, 136, .45); }
+.btn-ghost { background: transparent; border-color: #ff2bd6; color: #ff8be8; }
+.card, .stat { position: relative; }
+.card::after, .stat::after { content: ""; position: absolute; top: -1px; left: -1px; width: 14px; height: 14px; border-top: 2px solid var(--orange); border-left: 2px solid var(--orange); }
+.countdown div { border-color: #ff2bd6; box-shadow: inset 0 0 18px rgba(255, 43, 214, .15); }
+.countdown strong { color: var(--orange); text-shadow: 0 0 12px rgba(57, 255, 136, .8); }
+.hs-links a[aria-current="page"] { background: transparent; color: var(--orange); box-shadow: inset 0 -2px 0 var(--orange); border-radius: 0; }
+.hs-logo span { color: #ff2bd6; text-shadow: 0 0 12px rgba(255, 43, 214, .7); }
+.timeline li::before { border-radius: 0; box-shadow: 0 0 10px var(--orange); }
+legend { color: #ff8be8; text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; }
+.pill { border-radius: 0; border-color: var(--orange); color: var(--orange); }
+.dk-sign { color: #ff2bd6; text-shadow: 0 0 10px rgba(255, 43, 214, .6); }

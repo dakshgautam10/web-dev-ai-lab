@@ -1,23 +1,32 @@
-/* DAKSH.DEV brand — colours, fonts, name bar, signature footer (used by every experiment, incl. Bootstrap pages) */
+/* DAKSH.DEV brand — design tokens, name bar, signature footer (used by every experiment, incl. Bootstrap pages).
+   Every experiment overrides these tokens in its own stylesheet, so each app has its own look
+   while the "Daksh Gautam" name bar and signature stay on every page. */
 
 :root {
+  /* colours (defaults = DAKSH.DEV charcoal + orange from the portfolio) */
   --bg: #1b1a18; --bg-2: #211f1c; --panel: #26241f; --panel-2: #2a2824; --raise: #34312c;
   --line: #3d3a34; --line-2: #4a463f; --text: #f1ede4; --soft: #cfc9bd; --muted: #a39e93; --dim: #5c5850;
   --orange: #ff5b1f; --orange-2: #ff7a45; --orange-ink: #1b1a18; --ok: #3ccf8e; --warn: #f5b942; --bad: #ff5d5d;
-  --radius: 14px; --radius-lg: 20px;
+  --code-bg: #121110; --nav-bg: color-mix(in srgb, var(--bg) 94%, transparent);
+  --bar-bg: #121110; --bar-fg: #a39e93; --bar-strong: #f1ede4; --bar-accent: var(--orange); --bar-line: var(--line);
+  /* shape */
+  --radius: 14px; --radius-lg: 20px; --btn-radius: 999px; --input-radius: 10px;
+  --card-shadow: none; --card-border: 1px solid var(--line);
+  /* type */
   --font: "Archivo", system-ui, -apple-system, sans-serif;
+  --h-font: var(--font); --h-weight: 900; --h-tracking: -.02em;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --sign: "Mrs Saint Delafield", cursive;
 }
 /* ---- Daksh name bar (on every page) ---- */
-.dk-bar { position: sticky; top: 0; z-index: 50; background: #121110; border-bottom: 1px solid var(--line); font: 500 .78rem/1 var(--mono); color: var(--muted); letter-spacing: .02em; }
-.dk-bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 9px 0; }
-.dk-bar b { color: var(--text); font-weight: 700; }
-.dk-bar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); margin-right: 8px; box-shadow: 0 0 0 3px rgba(255,91,31,.18); }
-.dk-bar .exp { color: var(--orange); }
+.dk-bar { position: sticky; top: 0; z-index: 50; background: var(--bar-bg); border-bottom: 1px solid var(--bar-line); font: 500 .78rem/1 var(--mono); color: var(--bar-fg); letter-spacing: .02em; }
+.dk-bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 9px 0; width: min(100% - 32px, 1160px); margin-inline: auto; }
+.dk-bar b { color: var(--bar-strong); font-weight: 700; }
+.dk-bar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--bar-accent); margin-right: 8px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--bar-accent) 22%, transparent); }
+.dk-bar .exp { color: var(--bar-accent); }
 
 /* ---- brand ---- */
-.dk-logo { font: 900 1.05rem/1 var(--font); letter-spacing: -.01em; text-decoration: none; color: var(--text); display: inline-flex; flex-direction: column; }
+.dk-logo { font: 900 1.05rem/1 var(--h-font); letter-spacing: -.01em; text-decoration: none; color: var(--text); display: inline-flex; flex-direction: column; }
 .dk-logo span { color: var(--orange); }
 .dk-sign { font: 400 2.6rem/1 var(--sign); color: var(--orange); transform: rotate(-6deg); display: inline-block; }
 .dk-eyebrow { font: 500 .75rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -26,9 +35,8 @@
 
 /* ---- footer (on every page) ---- */
 .dk-foot { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 34px; color: var(--muted); font-size: .88rem; }
-.dk-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.dk-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; width: min(100% - 32px, 1160px); margin-inline: auto; }
 .dk-foot .dk-sign { font-size: 2rem; }
 .dk-foot a { color: var(--soft); }
-
 
 [hidden] { display: none !important; }

@@ -1,13 +1,12 @@
-/* Swagger UI recoloured with the DAKSH.DEV brand */
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap");
+/* Swagger UI in the EventHub "developer docs" style (GitHub blue, IBM Plex) with Daksh's name bar */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
 @import url("/brand.css");
-body { background: #f6f3ec; }
+:root { --bar-bg: #24292f; --bar-fg: #9198a1; --bar-strong: #fff; --bar-accent: #58a6ff; --bar-line: #24292f; --mono: "IBM Plex Mono", monospace; }
+body { background: #fff; margin: 0; }
 .swagger-ui .topbar { display: none; }
-.swagger-ui, .swagger-ui .info .title, .swagger-ui .opblock-tag { font-family: "Archivo", system-ui, sans-serif; }
-.swagger-ui .info .title { color: #1b1a18; font-weight: 900; }
-.swagger-ui .info a { color: #ff5b1f; }
-.swagger-ui .btn.execute { background: #ff5b1f; border-color: #ff5b1f; color: #1b1a18; }
-.swagger-ui .opblock.opblock-post { border-color: #ff5b1f; background: rgba(255, 91, 31, .06); }
-.swagger-ui .opblock.opblock-post .opblock-summary-method { background: #ff5b1f; }
+.swagger-ui, .swagger-ui .info .title, .swagger-ui .opblock-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.swagger-ui .info .title { color: #1f2328; font-weight: 700; }
+.swagger-ui .info a { color: #0969da; }
+.swagger-ui .btn.execute { background: #1f883d; border-color: #1f883d; color: #fff; }
 .swagger-ui .scheme-container { box-shadow: none; background: transparent; }
 .dk-bar { position: sticky; top: 0; z-index: 50; }

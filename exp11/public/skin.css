@@ -1,0 +1,22 @@
+/* PitchCraft skin — "editorial": white paper, black ink, deep-green accent, serif display headline */
+:root {
+  --bg: #ffffff; --bg-2: #ffffff; --panel: #ffffff; --panel-2: #f7f7f4; --raise: #f0efea;
+  --line: #e7e5df; --line-2: #d6d3ca; --text: #111111; --soft: #2a2a2a; --muted: #6f6f6a; --dim: #a8a7a0;
+  --orange: #0b6e4f; --orange-2: #08513a; --orange-ink: #fff; --ok: #0b6e4f; --warn: #a16207; --bad: #b91c1c;
+  --code-bg: #f7f7f4; --bar-bg: #111111; --bar-fg: #a8a7a0; --bar-strong: #fff; --bar-accent: #34d399; --bar-line: #111;
+  --radius: 2px; --radius-lg: 2px; --btn-radius: 2px; --input-radius: 2px;
+  --card-border: 1px solid var(--line); --card-shadow: none;
+  --font: "DM Sans", system-ui, sans-serif; --h-font: "DM Serif Display", Georgia, serif; --h-weight: 400; --h-tracking: -.01em;
+}
+.pc-head { border-bottom: 2px solid #111; padding-bottom: 18px; }
+.pc-head h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); }
+.pc-head h1 em { font-style: italic; color: var(--orange); }
+.dk-eyebrow { color: var(--orange); }
+.card h2 { font-family: var(--h-font); font-size: 1.5rem; }
+.pc-types button { border-radius: 2px; background: #fff; }
+.pc-types button[aria-checked="true"] { background: #111; color: #fff; border-color: #111; }
+.pc-pills button, .pc-refine button[data-r] { border-radius: 2px; background: #fff; }
+.pc-paper { background: #fbfaf6; color: #111; border: 1px solid var(--line); border-radius: 0; font-family: "DM Serif Text", Georgia, serif; box-shadow: 6px 6px 0 #111; }
+.pc-paper .muted { color: #8a8780; }
+.skeleton { background: linear-gradient(90deg, #f0efea, #e2e0d8, #f0efea); background-size: 200% 100%; }
+.btn-primary { text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }

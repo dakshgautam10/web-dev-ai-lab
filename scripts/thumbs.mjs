@@ -36,7 +36,9 @@ for (const job of JOBS) {
   let child;
   try {
     let url = job.url;
-    if (job.app) {
+    const running = job.app ? await fetch(`http://localhost:${job.port}/api/health`).then((r) => r.ok, () => false) : false;
+    if (running) url = `http://localhost:${job.port}/`;
+    else if (job.app) {
       const env = { ...process.env, PORT: String(job.port) }; delete env.GEMINI_API_KEY; delete env.OPENAI_API_KEY; delete env.MONGODB_URI;
       child = spawn(process.execPath, ['server.js'], { cwd: path.join(root, job.app), env, stdio: 'ignore' });
       url = `http://localhost:${job.port}/`;

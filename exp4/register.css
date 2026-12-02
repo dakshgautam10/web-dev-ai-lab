@@ -10,7 +10,7 @@ legend { font: 800 1rem var(--font); margin-bottom: 12px; color: var(--orange-2)
 .member { border: 1px dashed var(--line-2); border-radius: 14px; padding: 14px 14px 0; margin-bottom: 12px; }
 .member h4 { margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; color: var(--soft); }
-.summary { margin-top: 16px; border: 1px solid rgba(255,93,93,.5); background: rgba(255,93,93,.08); color: var(--text); border-radius: 12px; padding: 12px 16px; }
+.summary { margin-top: 16px; border: 1px solid color-mix(in srgb, var(--bad) 50%, transparent); background: color-mix(in srgb, var(--bad) 8%, transparent); color: var(--text); border-radius: 12px; padding: 12px 16px; }
 .summary ul { margin: 6px 0 0; padding-left: 18px; }
 .summary a { color: var(--bad); }
 .success { margin-top: 18px; display: grid; gap: 10px; }

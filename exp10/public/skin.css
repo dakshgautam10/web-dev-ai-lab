@@ -1,0 +1,26 @@
+/* Brew & Byte skin — "cosy café": cream, coffee brown, serif display type, warm round shapes */
+:root {
+  --bg: #f6ede1; --bg-2: #fffaf3; --panel: #fffaf3; --panel-2: #f3e6d4; --raise: #ead8c0;
+  --line: #e6d3ba; --line-2: #d6bf9f; --text: #3b2618; --soft: #5a3e2b; --muted: #8a6d55; --dim: #b39a83;
+  --orange: #8b4f24; --orange-2: #6f3b16; --orange-ink: #fff8ee; --ok: #4d7c3a; --warn: #c08a1e; --bad: #b23a2b;
+  --code-bg: #f3e6d4; --bar-bg: #3b2618; --bar-fg: #d9c2a5; --bar-strong: #fff8ee; --bar-accent: #e8b26a; --bar-line: #3b2618;
+  --radius: 18px; --radius-lg: 26px; --btn-radius: 999px; --input-radius: 999px;
+  --card-border: 1px solid var(--line); --card-shadow: 0 12px 30px rgba(92, 56, 28, .12);
+  --font: "Lato", system-ui, sans-serif; --h-font: "Playfair Display", Georgia, serif; --h-weight: 800; --h-tracking: -.01em;
+}
+.bb-note { background: #3b2618; color: #e8d5bb; border: 0; }
+.bb-hero { background: radial-gradient(circle at 85% 40%, #e8c79c 0, transparent 40%), linear-gradient(180deg, #f6ede1, #f1e1cb); }
+.bb-hero h1 { font-style: italic; }
+.bb-hero h1 em { color: #c07a3c; font-style: normal; }
+.bb-cup span { filter: drop-shadow(0 20px 30px rgba(92, 56, 28, .35)); }
+.bb-cup code { color: var(--soft); }
+.steam i { background: rgba(139, 79, 36, .25); }
+.bb-cat { background: var(--panel); box-shadow: var(--card-shadow); border-radius: 22px; }
+.bb-cat h3 { font-family: var(--h-font); text-transform: none; letter-spacing: 0; font-size: 1.15rem; color: var(--orange); border-bottom: 1px dashed var(--line-2); padding-bottom: 6px; }
+.bb-cat .p { color: var(--orange); font-weight: 700; }
+.bb-offers li { border-color: #c07a3c; background: #fff3e0; border-radius: 18px; }
+.chat-launch { box-shadow: 0 12px 30px rgba(92, 56, 28, .35); }
+.chat { border-radius: 26px; }
+.chat-head { background: #3b2618; color: #fff8ee; } .chat-head small { color: #d9c2a5; } .chat-head .icon { color: #d9c2a5; }
+.msg.bot { background: #f3e6d4; }
+.chat-form textarea { border-radius: 18px; }

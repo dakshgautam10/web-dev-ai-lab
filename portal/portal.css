@@ -20,12 +20,12 @@
 .pcard { display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: transform .18s, border-color .18s; scroll-margin-top: 60px; }
 .pcard:hover { transform: translateY(-3px); border-color: var(--line-2); }
 .pcard[hidden] { display: none; }
-.pcard.star { border: 2px solid var(--orange); box-shadow: 0 20px 50px rgba(255,91,31,.12); }
+.pcard.star { border: 2px solid var(--orange); box-shadow: 0 20px 50px color-mix(in srgb, var(--orange) 12%, transparent); }
 .thumb { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--bg-2); border-bottom: 1px solid var(--line); overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .3s; }
 .pcard:hover .thumb img { transform: scale(1.03); }
 .thumb.no-img::after { content: "</>"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 2rem var(--mono); color: var(--dim); }
-.badge { position: absolute; left: 12px; top: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(18,17,16,.85); color: var(--soft); font: 600 .72rem var(--mono); border: 1px solid var(--line-2); }
+.badge { position: absolute; left: 12px; top: 12px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--code-bg) 85%, transparent); color: var(--soft); font: 600 .72rem var(--mono); border: 1px solid var(--line-2); }
 .star .badge { background: var(--orange); color: var(--orange-ink); border-color: var(--orange); }
 .body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 18px; }
 .meta { display: flex; justify-content: space-between; align-items: center; }
@@ -33,7 +33,7 @@
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; color: var(--muted); }
 .status i { width: 9px; height: 9px; border-radius: 50%; background: var(--dim); }
 .status[data-state="checking"] i, .status[data-state="waking"] i { background: var(--warn); animation: pulse 1.2s infinite; }
-.status[data-state="live"] i { background: var(--ok); box-shadow: 0 0 0 3px rgba(60,207,142,.18); }
+.status[data-state="live"] i { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
 .status[data-state="live"] b { color: var(--ok); }
 .status[data-state="down"] i { background: var(--bad); }
 .status b { font-weight: 600; }

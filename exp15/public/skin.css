@@ -1,0 +1,22 @@
+/* wDigAI skin — "modern fintech": mint white, emerald + deep teal, Sora headings, soft floating cards */
+:root {
+  --bg: #f3f8f6; --bg-2: #ffffff; --panel: #ffffff; --panel-2: #f6fbf9; --raise: #e7f3ee;
+  --line: #e1ece7; --line-2: #cddfd6; --text: #0b2b26; --soft: #24463f; --muted: #5f7a73; --dim: #9db3ac;
+  --orange: #059669; --orange-2: #047857; --orange-ink: #fff; --ok: #059669; --warn: #d97706; --bad: #e11d48;
+  --code-bg: #f6fbf9; --nav-bg: rgba(255, 255, 255, .92);
+  --bar-bg: #0b2b26; --bar-fg: #9fc9bc; --bar-strong: #fff; --bar-accent: #a3e635; --bar-line: #0b2b26;
+  --radius: 16px; --radius-lg: 22px; --btn-radius: 12px; --input-radius: 12px;
+  --card-border: 1px solid #e6efeb; --card-shadow: 0 10px 30px rgba(11, 43, 38, .06);
+  --font: "Inter", system-ui, sans-serif; --h-font: "Sora", sans-serif; --h-weight: 700; --h-tracking: -.03em;
+}
+.wd-auth > div:first-child h1 em { background: linear-gradient(90deg, #059669, #84cc16); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wd-nav { border-bottom-color: #e1ece7; }
+.wd-links a { color: var(--soft); }
+.wd-links a.is-on { background: #0b2b26; color: #fff; }
+.wd-cards .stat:first-child { background: linear-gradient(135deg, #064e3b, #059669); color: #fff; border: 0; }
+.wd-cards .stat:first-child span, .wd-cards .stat:first-child strong { color: #ecfdf5; }
+.track span { background: linear-gradient(90deg, #059669, #34d399); }
+.wd-daily span { background: linear-gradient(180deg, #34d399, #059669); }
+.wd-list .ic { background: #ecfdf5; border-radius: 14px; }
+.wd-tabs button.is-on { background: #0b2b26; color: #fff; }
+.wd-ai-teaser { background: linear-gradient(120deg, #ecfdf5, #f7fee7); border-color: #bbf7d0; }

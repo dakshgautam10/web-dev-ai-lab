@@ -1,0 +1,24 @@
+/* HostelFix skin — "clean admin portal": light slate, teal accent, crisp cards, Inter */
+:root {
+  --bg: #f3f5f8; --bg-2: #fff; --panel: #fff; --panel-2: #f8fafc; --raise: #eef2f6;
+  --line: #e4e8ee; --line-2: #d3dae3; --text: #111827; --soft: #374151; --muted: #6b7280; --dim: #9ca3af;
+  --orange: #0d9488; --orange-2: #0f766e; --orange-ink: #fff; --ok: #059669; --warn: #d97706; --bad: #dc2626;
+  --code-bg: #0f172a; --bar-bg: #0f172a; --bar-fg: #94a3b8; --bar-strong: #fff; --bar-accent: #2dd4bf; --bar-line: #0f172a;
+  --radius: 10px; --radius-lg: 12px; --btn-radius: 8px; --input-radius: 8px;
+  --card-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08); --card-border: 1px solid var(--line);
+  --font: "Inter", system-ui, sans-serif; --h-font: "Inter", sans-serif; --h-weight: 800; --h-tracking: -.03em;
+}
+.hf-auth { background: linear-gradient(135deg, #0f766e, #0d9488 55%, #14b8a6); color: #fff; border-radius: 18px; padding: 34px; }
+.hf-auth .muted, .hf-auth .lead { color: #ccfbf1; }
+.hf-auth .dk-eyebrow { color: #99f6e4; }
+.hf-auth h1 em { color: #fde68a; }
+.hf-steps { color: #f0fdfa; }
+.hf-steps code { background: rgba(255, 255, 255, .15); color: #fff; }
+.hf-card { color: var(--text); }
+.hf-tabs { background: var(--raise); }
+.hf-tabs button.is-on { background: #fff; color: var(--orange-2); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.hf-top { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; box-shadow: var(--card-shadow); }
+.cmp { border-left: 4px solid var(--orange); box-shadow: var(--card-shadow); }
+.hf-jwt { color: #e2e8f0; }
+.stat strong { color: var(--orange-2); }
+.pill { background: var(--raise); }

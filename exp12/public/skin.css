@@ -1,0 +1,20 @@
+/* PosterLab skin — "creative studio": pastel gradient, hot pink + violet, chunky rounded shapes */
+:root {
+  --bg: #fdf4ff; --bg-2: #ffffff; --panel: #ffffff; --panel-2: #faf5ff; --raise: #f3e8ff;
+  --line: #f0e1fb; --line-2: #e2cdf5; --text: #2a1145; --soft: #4b2a6d; --muted: #7c6a92; --dim: #b3a3c7;
+  --orange: #e11d74; --orange-2: #be185d; --orange-ink: #fff; --ok: #059669; --warn: #d97706; --bad: #dc2626;
+  --code-bg: #faf5ff; --bar-bg: linear-gradient(90deg, #7c3aed, #e11d74); --bar-fg: #f5d0fe; --bar-strong: #fff; --bar-accent: #fde047; --bar-line: transparent;
+  --radius: 20px; --radius-lg: 28px; --btn-radius: 16px; --input-radius: 14px;
+  --card-border: 2px solid #f0e1fb; --card-shadow: 0 18px 40px rgba(124, 58, 237, .12);
+  --font: "Manrope", system-ui, sans-serif; --h-font: "Syne", sans-serif; --h-weight: 800; --h-tracking: -.03em;
+}
+body { background: radial-gradient(circle at 10% 10%, #fbcfe8 0, transparent 35%), radial-gradient(circle at 90% 20%, #ddd6fe 0, transparent 35%), radial-gradient(circle at 60% 90%, #bae6fd 0, transparent 35%), var(--bg); background-attachment: fixed; }
+.pl-head h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); background: linear-gradient(90deg, #7c3aed, #e11d74); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pl-head h1 em { color: transparent; }
+.btn-primary { background: linear-gradient(90deg, #7c3aed, #e11d74); box-shadow: 0 10px 24px rgba(225, 29, 116, .3); }
+.pl-opts button { border-radius: 12px; background: #fff; }
+.pl-opts button[aria-pressed="true"] { background: #2a1145; border-color: #2a1145; color: #fff; }
+.pl-chips button { border-color: #e2cdf5; color: #7c3aed; background: #fff; }
+.pl-stage canvas { border-radius: 18px; box-shadow: 0 20px 50px rgba(42, 17, 69, .25); }
+.pl-gallery button { border-radius: 18px; border: 3px solid #fff; box-shadow: 0 8px 20px rgba(124, 58, 237, .15); }
+.pl-cap { background: #faf5ff; border-color: #f0e1fb; border-radius: 16px; color: var(--text); }

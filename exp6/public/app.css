@@ -28,11 +28,11 @@
 .cmp-act { display: flex; gap: 8px; flex-wrap: wrap; }
 .cmp-act select, .cmp-act input { width: auto; padding: 7px 10px; font-size: .85rem; }
 .cmp-act input { flex: 1; min-width: 140px; }
-.s-open { background: rgba(255,93,93,.14); color: var(--bad); } .s-in-progress { background: rgba(245,185,66,.14); color: var(--warn); } .s-resolved { background: rgba(60,207,142,.14); color: var(--ok); }
+.s-open { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); } .s-in-progress { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); } .s-resolved { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
 .hf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
 .hf-filters { display: flex; gap: 10px; margin-bottom: 14px; max-width: 460px; }
 .hf-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
-.hf-jwt { background: #121110; border: 1px solid var(--line); border-radius: 10px; padding: 12px; white-space: pre-wrap; word-break: break-all; margin: 0; color: var(--soft); }
+.hf-jwt { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; white-space: pre-wrap; word-break: break-all; margin: 0; color: var(--soft); }
 .hf-try { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .hf-out { margin: 0; padding-left: 18px; color: var(--muted); }
 .hf-out b.c2 { color: var(--ok); } .hf-out b.c4 { color: var(--bad); }

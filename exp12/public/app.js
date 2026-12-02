@@ -29,21 +29,21 @@
     ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
     const pad = Math.round(W * 0.07); const big = Math.round(W * (st.aspect === 'banner' ? 0.075 : 0.105));
     // top-left tag
-    ctx.font = `700 ${Math.round(W * 0.026)}px "JetBrains Mono", monospace`; ctx.fillStyle = accent; ctx.textBaseline = 'top';
+    ctx.font = `700 ${Math.round(W * 0.026)}px Manrope, sans-serif`; ctx.fillStyle = accent; ctx.textBaseline = 'top';
     ctx.fillText((field('organiser') || 'Your club').toUpperCase(), pad, pad);
     // title
-    const titleFont = `900 ${big}px Archivo, sans-serif`;
+    const titleFont = `900 ${big}px Syne, sans-serif`;
     const lines = wrapText(field('title') || 'Your event', W - pad * 2, titleFont).slice(0, 3);
     let y = H - pad - Math.round(W * 0.16) - lines.length * big * 1.02;
     ctx.fillStyle = '#f1ede4'; ctx.font = titleFont; ctx.textBaseline = 'alphabetic';
     for (const l of lines) { y += big * 1.02; ctx.fillText(l, pad, y); }
     // accent bar + details
     ctx.fillStyle = accent; ctx.fillRect(pad, y + big * 0.28, Math.round(W * 0.16), Math.max(4, Math.round(W * 0.008)));
-    ctx.font = `600 ${Math.round(W * 0.038)}px Archivo, sans-serif`; ctx.fillStyle = '#f1ede4';
+    ctx.font = `600 ${Math.round(W * 0.038)}px Syne, sans-serif`; ctx.fillStyle = '#f1ede4';
     ctx.fillText([field('date'), field('venue')].filter(Boolean).join('  ·  '), pad, y + big * 0.28 + Math.round(W * 0.075));
     // signature watermark
     // top-right, away from the image provider's watermark in the bottom corner
-    ctx.font = `400 ${Math.round(W * 0.06)}px "Mrs Saint Delafield", cursive`; ctx.fillStyle = 'rgba(255,91,31,.95)'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.font = `400 ${Math.round(W * 0.06)}px "Mrs Saint Delafield", cursive`; ctx.fillStyle = 'rgba(253,224,71,.95)'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
     ctx.fillText('Daksh', W - pad, pad * 0.7); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   }
   const loadImg = (url) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });

@@ -20,7 +20,7 @@ fs.cpSync(path.join(root, 'portal'), dist, { recursive: true, filter: skip });
 for (const f of ['brand.css', 'theme.css', 'brand.js']) fs.copyFileSync(path.join(root, 'shared', f), path.join(dist, f));
 for (const dir of ['exp2', 'exp3', 'exp4']) fs.cpSync(path.join(root, dir), path.join(dist, dir), { recursive: true, filter: skip });
 const qa = path.join(dist, 'exp14'); fs.mkdirSync(path.join(qa, 'results'), { recursive: true });
-for (const f of ['index.html', 'dashboard.css', 'dashboard.js', 'brand.css', 'theme.css', 'brand.js']) fs.copyFileSync(path.join(root, 'exp14', f), path.join(qa, f));
+for (const f of ['index.html', 'dashboard.css', 'skin.css', 'dashboard.js', 'brand.css', 'theme.css', 'brand.js']) fs.copyFileSync(path.join(root, 'exp14', f), path.join(qa, f));
 for (const f of ['before.json', 'after.json', 'findings.json']) fs.copyFileSync(path.join(root, 'exp14', 'results', f), path.join(qa, 'results', f));
 
 console.log(`[build] Daksh's lab portal → dist/ (${fs.readdirSync(dist, { recursive: true }).length} files)`);

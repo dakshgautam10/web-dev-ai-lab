@@ -1,0 +1,35 @@
+/* Lost & Found skin — "campus notice board": cork board, pinned sticky notes, marker headings */
+:root {
+  --bg: #b88a58; --bg-2: #fffdf5; --panel: #fffdf5; --panel-2: #f4ecd8; --raise: #efe4c8;
+  --line: #e3d6b4; --line-2: #c9b88f; --text: #2b2118; --soft: #4a3b2c; --muted: #7a6a55; --dim: #a8987f;
+  --orange: #d2452b; --orange-2: #b5361f; --orange-ink: #fff; --ok: #2e7d4f; --warn: #b7791f; --bad: #c62828;
+  --code-bg: #f4ecd8; --bar-bg: #3b2a1c; --bar-fg: #e8d6b8; --bar-strong: #fff; --bar-accent: #ffd54f; --bar-line: #2b1d12;
+  --radius: 3px; --radius-lg: 4px; --btn-radius: 4px; --input-radius: 4px;
+  --card-shadow: 0 8px 18px rgba(58, 36, 14, .35); --card-border: 0;
+  --font: "Inter", system-ui, sans-serif; --h-font: "Permanent Marker", cursive; --h-weight: 400; --h-tracking: .01em;
+}
+/* cork texture made of dots */
+body {
+  background-color: #b88a58;
+  background-image: radial-gradient(rgba(90, 55, 25, .35) 1px, transparent 1.5px), radial-gradient(rgba(255, 235, 200, .25) 1px, transparent 1.5px);
+  background-size: 14px 14px, 22px 22px; background-position: 0 0, 7px 9px;
+}
+.lf-head { background: #fffdf5; padding: 18px 22px; box-shadow: var(--card-shadow); transform: rotate(-.6deg); }
+.lf-head h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
+/* items are sticky notes with a push-pin */
+.item { position: relative; border: 0; border-radius: 2px; box-shadow: 0 10px 16px rgba(58, 36, 14, .35); background: #fff59d; }
+.item:nth-child(3n+2) { background: #ffd6e7; transform: rotate(1.2deg); }
+.item:nth-child(3n) { background: #c8f0d8; transform: rotate(-1deg); }
+.item:nth-child(3n+1) { transform: rotate(-.6deg); }
+.item::before { content: ""; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a80, #c62828 70%); box-shadow: 0 3px 4px rgba(0, 0, 0, .35); }
+.item h3 { font-family: var(--h-font); font-weight: 400; font-size: 1.15rem; }
+.item p, .item .meta { color: #3b2f22; }
+.item.returned { opacity: .7; filter: grayscale(.4); }
+.stat { box-shadow: var(--card-shadow); }
+.stat strong { color: var(--orange); }
+.chip { background: #fffdf5; border-color: transparent; box-shadow: 0 3px 6px rgba(58, 36, 14, .3); }
+.chip.is-on { background: #2b2118; color: #fffdf5; }
+.lf-filters input, .lf-filters select { box-shadow: 0 3px 6px rgba(58, 36, 14, .25); border-color: transparent; }
+.dk-foot { background: rgba(43, 33, 24, .85); color: #e8d6b8; border: 0; }
+.dk-foot .dk-sign { color: #ffd54f; }
+.lf-empty, .muted.lf-empty { color: #fff; }

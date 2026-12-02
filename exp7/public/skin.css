@@ -1,0 +1,24 @@
+/* EventHub skin — "developer docs": white, GitHub-blue, IBM Plex, thin borders, code everywhere */
+:root {
+  --bg: #ffffff; --bg-2: #ffffff; --panel: #ffffff; --panel-2: #f6f8fa; --raise: #eff2f5;
+  --line: #d1d9e0; --line-2: #c3ccd5; --text: #1f2328; --soft: #31373d; --muted: #59636e; --dim: #8c959f;
+  --orange: #0969da; --orange-2: #0550ae; --orange-ink: #fff; --ok: #1a7f37; --warn: #9a6700; --bad: #cf222e;
+  --code-bg: #f6f8fa; --bar-bg: #24292f; --bar-fg: #9198a1; --bar-strong: #fff; --bar-accent: #58a6ff; --bar-line: #24292f;
+  --radius: 6px; --radius-lg: 6px; --btn-radius: 6px; --input-radius: 6px;
+  --card-border: 1px solid var(--line); --card-shadow: none;
+  --font: "IBM Plex Sans", system-ui, sans-serif; --h-font: "IBM Plex Sans", sans-serif; --h-weight: 600; --h-tracking: -.01em;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+.eh-head { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.eh-head h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+.eh-head h1 em { color: var(--orange); }
+.eh-head h1::before { content: "</> "; font-family: var(--mono); color: var(--dim); font-weight: 400; }
+.eh-link { border-left: 3px solid var(--orange); }
+.eh-link:hover { background: var(--panel-2); transform: none; }
+.card h2, .card h3 { font-size: 1.05rem; }
+.card-head { border-bottom: 1px solid var(--line); margin: -22px -22px 14px; padding: 12px 22px; background: var(--panel-2); border-radius: 6px 6px 0 0; }
+.btn-primary { background: #1f883d; color: #fff; } .btn-primary:hover { background: #1a7f37; }
+.btn-ghost { background: var(--panel-2); }
+.eh-out { color: #1f2328; }
+.ev { border-radius: 6px; }
+.m { border-radius: 2em; }

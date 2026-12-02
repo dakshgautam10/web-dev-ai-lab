@@ -13,7 +13,7 @@
 .rd-filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 8px; margin-bottom: 12px; align-items: center; }
 .chk { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--soft); white-space: nowrap; }
 .rd tbody tr { cursor: pointer; } .rd tbody tr:hover td { background: var(--panel-2); }
-.rd tbody tr.sel td { background: rgba(255,91,31,.08); }
+.rd tbody tr.sel td { background: color-mix(in srgb, var(--orange) 8%, transparent); }
 .sg { font: 700 .9rem var(--mono); } .sg.hi { color: var(--ok); } .sg.lo { color: var(--bad); }
 .rd-pager { display: flex; gap: 6px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
 .rd-pager button[aria-current="page"] { background: var(--orange); color: var(--bg); border-color: var(--orange); }
