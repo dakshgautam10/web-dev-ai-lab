@@ -1,0 +1,224 @@
+{
+  "label": "after",
+  "date": "2026-12-02T04:41:54.364Z",
+  "app": "Exp 6 — HostelFix (Daksh Gautam)",
+  "tests": [
+    {
+      "suite": "api",
+      "name": "GET /api/health → 200 with the database connected",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "register: 201 for a new student, 409 for a duplicate email, 400 for a bad room",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "login: 200 with a token for the right password, 401 for a wrong one",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "GET /api/auth/me returns the logged-in student",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "a student raises a complaint (201) with their own room filled in",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "a student sees only their own complaints; the warden sees all",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "the warden updates status (200) and the history grows",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "warden-only routes: stats and students list",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "delete rules: another student → 403, warden → 204, then 404",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A03] NoSQL operator injection in login is rejected",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A03] a 15 000-character crafted email is answered quickly (no regex backtracking)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A03] stored XSS: complaint text is rendered with escaping in the UI",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A07] JWT with \"alg: none\" is rejected",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A07] JWT signed with a guessed secret is rejected",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A07] expired JWT is rejected with a clear message",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A07] login does not reveal whether an email exists (same message AND similar time)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A07] brute force: the 6th wrong password for one account is blocked (429)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A04] registration is rate-limited (no mass account creation)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A01] a new user cannot make themself warden (mass assignment)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A01] a student cannot change a complaint status (403)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A01] a student cannot delete another student's complaint (403)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A02] password hashes are never returned (students list)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A05] security headers: CSP, nosniff, frame protection, referrer policy",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A05] broken JSON gets a clean 400, no stack trace",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A05] an oversized body (150 KB) gets 413, not a 500",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "User.toSafeJSON never contains the password hash",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "Complaint validation: short title, unknown category and empty description fail",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "requireRole(\"warden\") answers 403 for a student",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "signToken puts only id, role and name in the payload, and expires in 1 hour",
+      "pass": true,
+      "message": null
+    }
+  ],
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "lighthouse": {
+    "performance": 88,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "webVitals": {
+    "First Contentful Paint": "1.5 s",
+    "Largest Contentful Paint": "1.5 s",
+    "Total Blocking Time": "0 ms",
+    "Cumulative Layout Shift": "0.005",
+    "issues": [
+      "Largest Contentful Paint element",
+      "Eliminate render-blocking resources",
+      "Network dependency tree",
+      "Render blocking requests"
+    ]
+  },
+  "latency": {
+    "GET /api/complaints": {
+      "p50": 9.5,
+      "p95": 12,
+      "bytes": 53718
+    },
+    "GET /api/auth/me": {
+      "p50": 2.4,
+      "p95": 3.3,
+      "bytes": 193
+    }
+  },
+  "caching": {
+    "app.css Cache-Control": "public, max-age=3600",
+    "app.css Content-Encoding": "gzip",
+    "index.html Content-Encoding": "gzip"
+  }
+}

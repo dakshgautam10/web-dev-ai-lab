@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QA Report — HostelFix | Daksh Gautam</title>
+  <meta name="description" content="Exp 14 QA report by Daksh Gautam: testing, debugging, performance and security analysis of HostelFix (Exp 6), before and after AI-assisted fixes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body data-exp="14" data-exp-title="Testing · Debugging · Performance · Security">
+  <header class="wrap qa-top">
+    <div>
+      <p class="dk-eyebrow">QA report · OWASP Top 10 · Lighthouse</p>
+      <h1>HostelFix, <em>tested</em>.</h1>
+      <p class="muted">Exp 6 (Express + MongoDB + bcrypt + JWT) tested before and after AI-assisted fixes. <span data-date></span></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="kpis" data-kpis aria-label="Summary"></section>
+    <section class="card">
+      <div class="card-head"><h2>Lighthouse (desktop)</h2><span class="muted small">score out of 100 · after (before)</span></div>
+      <div class="lh" data-lh></div>
+      <p class="muted small" data-lh-note></p>
+    </section>
+    <div class="two">
+      <section class="card">
+        <div class="card-head"><h2>Security findings</h2><span class="muted small">found by tests · explained with AI · fixed</span></div>
+        <ol class="findings" data-findings></ol>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Performance changes</h2></div>
+        <ul class="perf" data-perf></ul>
+        <h3>API latency (150 requests, 300 complaints)</h3>
+        <table class="mini" data-latency></table>
+        <h3>Already safe (passed before)</h3>
+        <ul class="ok" data-passed></ul>
+      </section>
+    </div>
+    <section class="card">
+      <div class="card-head"><h2>All tests</h2><span class="muted small">node:test · unit + API + security attacks</span></div>
+      <div class="filters" data-filters>
+        <button class="is-active" data-f="all">All</button><button data-f="unit">Unit</button><button data-f="api">API</button><button data-f="security">Security</button><button data-f="changed">Fixed</button>
+      </div>
+      <div class="table-wrap"><table class="tests" data-tests></table></div>
+    </section>
+  </main>
+  <script src="brand.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

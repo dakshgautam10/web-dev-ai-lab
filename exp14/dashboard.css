@@ -1,0 +1,36 @@
+/* QA dashboard — DAKSH.DEV theme additions */
+.qa-top { padding: 28px 0 10px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.qa-top h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); margin: 4px 0 6px; }
+main.wrap { display: grid; gap: 16px; padding-top: 10px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.kpi strong { display: block; font: 900 1.9rem/1.1 var(--font); color: var(--ok); }
+.kpi .from { color: var(--bad); font-size: 1.1rem; margin-right: 6px; text-decoration: line-through; }
+.kpi span { color: var(--muted); font-size: .85rem; }
+.card h2 { font-size: 1.15rem; } .card h3 { font-size: .95rem; margin: 16px 0 8px; }
+.lh { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center; }
+.ring { --v: 0; --c: var(--ok); width: 92px; height: 92px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--v) * 1%), var(--raise) 0); position: relative; }
+.ring::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--panel); }
+.ring b { position: relative; font: 900 1.6rem var(--font); }
+.gauge .lbl { margin-top: 8px; font-weight: 700; } .gauge .before { color: var(--muted); font-size: .8rem; }
+.two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+.findings { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.findings li { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.findings p { margin: 4px 0; font-size: .88rem; color: var(--soft); } .findings b { color: var(--text); }
+.f-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sev { font: 700 .7rem var(--mono); padding: 2px 8px; border-radius: 6px; }
+.sev.High { background: rgba(255,93,93,.15); color: var(--bad); } .sev.Medium { background: rgba(245,185,66,.15); color: var(--warn); } .sev.Low { background: var(--raise); color: var(--soft); }
+.fixed { margin-left: auto; color: var(--ok); font-weight: 700; font-size: .85rem; }
+.owasp { font: 500 .75rem var(--mono); color: var(--orange-2); }
+.perf, .ok { padding-left: 18px; color: var(--soft); font-size: .9rem; } .perf li, .ok li { margin: 6px 0; }
+table.mini, table.tests { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.mini th, .mini td, .tests th, .tests td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mini th, .tests th { font: 600 .72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.filters { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.filters button { border: 1px solid var(--line-2); background: var(--bg-2); color: var(--soft); border-radius: 999px; padding: 6px 12px; font: 600 .8rem var(--font); cursor: pointer; }
+.filters button.is-active { background: var(--orange); color: var(--bg); border-color: var(--orange); }
+.pass { color: var(--ok); font-weight: 700; } .fail { color: var(--bad); font-weight: 700; }
+.msg { display: block; color: var(--muted); font-size: .76rem; margin-top: 2px; }
+.suite { font: 600 .72rem var(--mono); background: var(--raise); padding: 2px 7px; border-radius: 6px; }
+tr.changed td { background: rgba(60,207,142,.06); }
+@media (max-width: 900px) { .kpis, .lh { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }

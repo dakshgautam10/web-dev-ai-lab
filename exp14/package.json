@@ -1,0 +1,14 @@
+{
+  "name": "daksh-exp14-qa-hostelfix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exp 14 — testing, debugging, performance and security analysis of Exp 6 HostelFix (Daksh Gautam)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"tests/*.test.mjs\"",
+    "qa:before": "node qa.mjs before",
+    "qa:after": "node qa.mjs after"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "jsonwebtoken": "^9.0.3", "lighthouse": "^12.8.2", "mongodb-memory-server": "^11.4.0" }
+}

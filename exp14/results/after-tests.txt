@@ -1,0 +1,39 @@
+✔ GET /api/health → 200 with the database connected (3375.5048ms)
+✔ register: 201 for a new student, 409 for a duplicate email, 400 for a bad room (127.9942ms)
+✔ login: 200 with a token for the right password, 401 for a wrong one (216.3739ms)
+✔ GET /api/auth/me returns the logged-in student (7.1783ms)
+✔ a student raises a complaint (201) with their own room filled in (9.015ms)
+✔ a student sees only their own complaints; the warden sees all (33.2757ms)
+✔ the warden updates status (200) and the history grows (13.8491ms)
+✔ warden-only routes: stats and students list (19.1077ms)
+✔ delete rules: another student → 403, warden → 204, then 404 (17.9444ms)
+✔ [A03] NoSQL operator injection in login is rejected (3369.8007ms)
+✔ [A03] a 15 000-character crafted email is answered quickly (no regex backtracking) (4.1829ms)
+✔ [A03] stored XSS: complaint text is rendered with escaping in the UI (0.9094ms)
+✔ [A07] JWT with "alg: none" is rejected (3.3907ms)
+✔ [A07] JWT signed with a guessed secret is rejected (6.4167ms)
+✔ [A07] expired JWT is rejected with a clear message (4.1322ms)
+✔ [A07] login does not reveal whether an email exists (same message AND similar time) (875.2457ms)
+✔ [A07] brute force: the 6th wrong password for one account is blocked (429) (540.7949ms)
+✔ [A04] registration is rate-limited (no mass account creation) (988.4833ms)
+✔ [A01] a new user cannot make themself warden (mass assignment) (2.6243ms)
+✔ [A01] a student cannot change a complaint status (403) (5.5972ms)
+✔ [A01] a student cannot delete another student's complaint (403) (7.1616ms)
+✔ [A02] password hashes are never returned (students list) (18.6731ms)
+✔ [A05] security headers: CSP, nosniff, frame protection, referrer policy (5.8821ms)
+✔ [A05] broken JSON gets a clean 400, no stack trace (2.7788ms)
+✔ [A05] an oversized body (150 KB) gets 413, not a 500 (3.6846ms)
+(node:17992) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in Mongoose 10. Use `Document.prototype.validate()` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ User.toSafeJSON never contains the password hash (6.9904ms)
+✔ Complaint validation: short title, unknown category and empty description fail (4.5192ms)
+✔ requireRole("warden") answers 403 for a student (0.3035ms)
+✔ signToken puts only id, role and name in the payload, and expires in 1 hour (5.9439ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12052.6118

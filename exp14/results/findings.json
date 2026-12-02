@@ -1,0 +1,64 @@
+{
+  "app": "Exp 6 — HostelFix (Express + MongoDB + bcrypt + JWT), Daksh Gautam",
+  "measuredOn": "2026-12-02",
+  "findings": [
+    {
+      "id": "F1", "owasp": "A03 Injection / input validation", "severity": "High",
+      "title": "No length limit on email",
+      "found": "A 15 000-character crafted email was accepted and an account was created (HTTP 201).",
+      "cause": "Register only ran a regex on the email; it never checked the length first.",
+      "fix": "Reject emails over 254 characters BEFORE the regex (register and login) — routes/auth.js [Exp14 FIX 1].",
+      "test": "[A03] a 15 000-character crafted email is answered quickly (no regex backtracking)"
+    },
+    {
+      "id": "F2", "owasp": "A07 Authentication failures", "severity": "Medium",
+      "title": "Login timing revealed which emails are registered",
+      "found": "Unknown email answered in 3.3 ms, a registered email (wrong password) in 106.1 ms — same message, different time.",
+      "cause": "bcrypt.compare (slow on purpose) only ran when the user existed.",
+      "fix": "Always run one bcrypt comparison — against a dummy hash when the user does not exist [Exp14 FIX 2].",
+      "test": "[A07] login does not reveal whether an email exists (same message AND similar time)"
+    },
+    {
+      "id": "F3", "owasp": "A04 Insecure design", "severity": "Medium",
+      "title": "No rate limit on registration",
+      "found": "25 accounts were created in a row from one address.",
+      "cause": "Only login had brute-force protection; register had none.",
+      "fix": "At most 10 new accounts per IP per 15 minutes → 429 [Exp14 FIX 3]; old login-failure entries are cleaned every 10 minutes [Exp14 FIX 6].",
+      "test": "[A04] registration is rate-limited (no mass account creation)"
+    },
+    {
+      "id": "F4", "owasp": "A05 Security misconfiguration", "severity": "Medium",
+      "title": "No Content-Security-Policy or Referrer-Policy",
+      "found": "Responses had nosniff and X-Frame-Options only. After adding CSP, the browser also blocked one inline style attribute in index.html.",
+      "cause": "Security headers were added by hand and the CSP was never set.",
+      "fix": "Strict CSP (self + Google Fonts), Referrer-Policy, Cross-Origin-Opener-Policy, no-store for /api; the inline style moved into app.css [Exp14 FIX 4].",
+      "test": "[A05] security headers: CSP, nosniff, frame protection, referrer policy"
+    },
+    {
+      "id": "F5", "owasp": "A05 Security misconfiguration", "severity": "Low",
+      "title": "Large request body crashed with 500",
+      "found": "A 150 KB login body returned HTTP 500 instead of 413.",
+      "cause": "express.json() threw entity.too.large and the error handler did not know that error type.",
+      "fix": "express.json({ limit: '32kb' }) and a 413 'Request body is too large' branch in the error handler [Exp14 FIX 5].",
+      "test": "[A05] an oversized body (150 KB) gets 413, not a 500"
+    }
+  ],
+  "performance": [
+    { "change": "gzip compression", "effect": "HTML, CSS, JS and JSON are sent compressed (Content-Encoding: gzip)." },
+    { "change": "Static caching", "effect": "CSS/JS cached for 1 hour (was max-age=0); HTML always re-checked so new deploys show at once." },
+    { "change": "Fonts loaded directly with preconnect", "effect": "Removed the CSS @import chain (theme.css → brand.css → Google Fonts) that blocked the first paint; Lighthouse performance 79 → 88." },
+    { "change": "Favicon + no console errors", "effect": "Fixed the 'Browser errors were logged to the console' audit; best practices 96 → 100." },
+    { "change": "Database indexes", "effect": "Complaints are indexed by student + date and by status + priority, so lists stay fast as data grows." }
+  ],
+  "passed": [
+    "NoSQL operator injection in login",
+    "Stored XSS — every user text is escaped before rendering",
+    "JWT alg:none, forged secret and expired token are rejected",
+    "Brute force: 6th wrong password is blocked (429)",
+    "Mass assignment: nobody can register as warden",
+    "Students cannot change status or delete others' complaints (403)",
+    "Password hashes are never returned",
+    "Broken JSON gives a clean 400 without a stack trace",
+    "npm audit: 0 vulnerabilities"
+  ]
+}

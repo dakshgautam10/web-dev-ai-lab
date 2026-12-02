@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="GET /api/health → 200 with the database connected" time="3.375505" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="register: 201 for a new student, 409 for a duplicate email, 400 for a bad room" time="0.127994" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="login: 200 with a token for the right password, 401 for a wrong one" time="0.216374" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="GET /api/auth/me returns the logged-in student" time="0.007178" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="a student raises a complaint (201) with their own room filled in" time="0.009015" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="a student sees only their own complaints; the warden sees all" time="0.033276" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="the warden updates status (200) and the history grows" time="0.013849" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="warden-only routes: stats and students list" time="0.019108" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="delete rules: another student → 403, warden → 204, then 404" time="0.017944" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\api.test.mjs"/>
+	<testcase name="[A03] NoSQL operator injection in login is rejected" time="3.369801" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A03] a 15 000-character crafted email is answered quickly (no regex backtracking)" time="0.004183" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A03] stored XSS: complaint text is rendered with escaping in the UI" time="0.000909" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A07] JWT with &amp;quot;alg: none&amp;quot; is rejected" time="0.003391" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A07] JWT signed with a guessed secret is rejected" time="0.006417" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A07] expired JWT is rejected with a clear message" time="0.004132" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A07] login does not reveal whether an email exists (same message AND similar time)" time="0.875246" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A07] brute force: the 6th wrong password for one account is blocked (429)" time="0.540795" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A04] registration is rate-limited (no mass account creation)" time="0.988483" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A01] a new user cannot make themself warden (mass assignment)" time="0.002624" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A01] a student cannot change a complaint status (403)" time="0.005597" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A01] a student cannot delete another student's complaint (403)" time="0.007162" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A02] password hashes are never returned (students list)" time="0.018673" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A05] security headers: CSP, nosniff, frame protection, referrer policy" time="0.005882" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A05] broken JSON gets a clean 400, no stack trace" time="0.002779" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="[A05] an oversized body (150 KB) gets 413, not a 500" time="0.003685" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\security.test.mjs"/>
+	<testcase name="User.toSafeJSON never contains the password hash" time="0.006990" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\unit.test.mjs"/>
+	<testcase name="Complaint validation: short title, unknown category and empty description fail" time="0.004519" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\unit.test.mjs"/>
+	<testcase name="requireRole(&amp;quot;warden&amp;quot;) answers 403 for a student" time="0.000304" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\unit.test.mjs"/>
+	<testcase name="signToken puts only id, role and name in the payload, and expires in 1 hour" time="0.005944" classname="test" file="C:\Users\Kritarth\daksh-lab\exp14\tests\unit.test.mjs"/>
+	<!-- tests 29 -->
+	<!-- suites 0 -->
+	<!-- pass 29 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 12052.6118 -->
+</testsuites>

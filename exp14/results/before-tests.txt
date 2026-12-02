@@ -1,0 +1,122 @@
+✔ GET /api/health → 200 with the database connected (3089.635ms)
+✔ register: 201 for a new student, 409 for a duplicate email, 400 for a bad room (126.5413ms)
+✔ login: 200 with a token for the right password, 401 for a wrong one (222.5242ms)
+✔ GET /api/auth/me returns the logged-in student (6.1327ms)
+✔ a student raises a complaint (201) with their own room filled in (8.7218ms)
+✔ a student sees only their own complaints; the warden sees all (23.0111ms)
+✔ the warden updates status (200) and the history grows (10.3402ms)
+✔ warden-only routes: stats and students list (18.0362ms)
+✔ delete rules: another student → 403, warden → 204, then 404 (17.8882ms)
+✔ [A03] NoSQL operator injection in login is rejected (2965.2053ms)
+✖ [A03] a 15 000-character crafted email is answered quickly (no regex backtracking) (118.9992ms)
+✔ [A03] stored XSS: complaint text is rendered with escaping in the UI (1.8777ms)
+✔ [A07] JWT with "alg: none" is rejected (3.4438ms)
+✔ [A07] JWT signed with a guessed secret is rejected (6.01ms)
+✔ [A07] expired JWT is rejected with a clear message (3.693ms)
+✖ [A07] login does not reveal whether an email exists (same message AND similar time) (439.6477ms)
+✔ [A07] brute force: the 6th wrong password for one account is blocked (429) (17.0856ms)
+✖ [A04] registration is rate-limited (no mass account creation) (2736.5544ms)
+✔ [A01] a new user cannot make themself warden (mass assignment) (110.4645ms)
+✔ [A01] a student cannot change a complaint status (403) (5.1523ms)
+✔ [A01] a student cannot delete another student's complaint (403) (6.0655ms)
+✔ [A02] password hashes are never returned (students list) (13.3723ms)
+✖ [A05] security headers: CSP, nosniff, frame protection, referrer policy (4.5786ms)
+✔ [A05] broken JSON gets a clean 400, no stack trace (3.0259ms)
+✖ [A05] an oversized body (150 KB) gets 413, not a 500 (3.8808ms)
+(node:20820) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in Mongoose 10. Use `Document.prototype.validate()` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ User.toSafeJSON never contains the password hash (5.9391ms)
+✔ Complaint validation: short title, unknown category and empty description fail (4.9044ms)
+✔ requireRole("warden") answers 403 for a student (0.2781ms)
+✔ signToken puts only id, role and name in the payload, and expires in 1 hour (3.7441ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 24
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12506.5257
+
+✖ failing tests:
+
+test at tests\security.test.mjs:26:1
+✖ [A03] a 15 000-character crafted email is answered quickly (no regex backtracking) (118.9992ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp14/tests/security.test.mjs:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\security.test.mjs:55:1
+✖ [A07] login does not reveal whether an email exists (same message AND similar time) (439.6477ms)
+  AssertionError [ERR_ASSERTION]: unknown email answered in 3.3 ms vs known 106.1 ms — the timing reveals which accounts exist
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp14/tests/security.test.mjs:64:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\security.test.mjs:74:1
+✖ [A04] registration is rate-limited (no mass account creation) (2736.5544ms)
+  AssertionError [ERR_ASSERTION]: 25 sign-ups in a row were all accepted
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp14/tests/security.test.mjs:80:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\security.test.mjs:105:1
+✖ [A05] security headers: CSP, nosniff, frame protection, referrer policy (4.5786ms)
+  AssertionError [ERR_ASSERTION]: Content-Security-Policy header is missing
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp14/tests/security.test.mjs:107:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\security.test.mjs:119:1
+✖ [A05] an oversized body (150 KB) gets 413, not a 500 (3.8808ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 413
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/daksh-lab/exp14/tests/security.test.mjs:121:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 413,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
