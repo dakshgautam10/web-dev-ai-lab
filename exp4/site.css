@@ -1,0 +1,38 @@
+/* HackSprint '26 — shared styles for all four pages */
+.hs-nav { position: sticky; top: 33px; z-index: 40; background: rgba(27,26,24,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.hs-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+.hs-logo { font: 900 1.15rem var(--font); color: var(--text); text-decoration: none; } .hs-logo span { color: var(--orange); }
+.hs-links { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.hs-links a { color: var(--soft); text-decoration: none; padding: 8px 12px; border-radius: 999px; font-weight: 600; font-size: .92rem; }
+.hs-links a:hover { color: var(--text); background: var(--panel); }
+.hs-links a[aria-current="page"] { color: var(--bg); background: var(--orange); }
+.hs-burger { display: none; background: var(--panel); border: 1px solid var(--line-2); color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 1.1rem; cursor: pointer; }
+@media (max-width: 760px) {
+  .hs-burger { display: block; }
+  .hs-links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 10px 16px 16px; }
+  .hs-links.open { display: flex; }
+  .hs-nav { top: 49px; }
+}
+.hs-hero { padding: 64px 0 40px; background: radial-gradient(ellipse at 85% 0%, rgba(255,91,31,.16), transparent 55%); }
+.hs-hero .lead { color: var(--soft); font-size: 1.12rem; max-width: 60ch; margin: 16px 0 26px; }
+.hs-hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.countdown { display: flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+.countdown div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; min-width: 78px; text-align: center; }
+.countdown strong { display: block; font: 900 1.7rem var(--mono); color: var(--orange); } .countdown span { font-size: .75rem; color: var(--muted); }
+.section { padding: 44px 0; }
+.section h2 { margin: 6px 0 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.track { display: grid; gap: 8px; }
+.track .ico { font-size: 1.8rem; }
+.track p { color: var(--muted); margin: 0; }
+.prize { font: 700 .85rem var(--mono); color: var(--orange-2); }
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line-2); }
+.timeline li { position: relative; padding: 0 0 22px 22px; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); }
+.timeline time { font: 600 .8rem var(--mono); color: var(--orange-2); } .timeline p { margin: 2px 0 0; color: var(--muted); }
+.day-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.day-tabs button { border: 1px solid var(--line-2); background: var(--panel); color: var(--soft); padding: 8px 16px; border-radius: 999px; font: 700 .9rem var(--font); cursor: pointer; }
+.day-tabs button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+.notice { border: 1px dashed var(--line-2); border-radius: 12px; padding: 10px 14px; color: var(--muted); font-size: .85rem; }
+.hs-footer-nl { display: flex; gap: 8px; max-width: 420px; }
+.hs-footer-nl input { flex: 1; }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register | HackSprint '26 · Daksh Gautam</title>
+  <meta name="description" content="Register your team for HackSprint '26 — validated team registration form, Experiment 4 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="register.css" />
+</head>
+<body data-exp="4" data-exp-title="Multi-page Website · Forms & Validation" data-page="register">
+  <main class="wrap section reg">
+    <div>
+      <p class="dk-eyebrow">Register</p><h1>Register your <em>team</em>.</h1>
+      <p class="muted">2–4 members. All fields are checked as you go; nothing is sent anywhere — this is a front-end demo.</p>
+
+      <div class="summary" data-summary role="alert" tabindex="-1" hidden></div>
+
+      <form class="card" data-form novalidate>
+        <fieldset>
+          <legend>Team</legend>
+          <div class="row-2">
+            <div class="field"><label for="teamName">Team name</label><input id="teamName" name="teamName" data-v="teamName" aria-describedby="teamName-err" autocomplete="off" /><p class="err" id="teamName-err"></p></div>
+            <div class="field"><label for="track">Track</label>
+              <select id="track" name="track" data-v="select" aria-describedby="track-err">
+                <option value="">Choose a track…</option><option value="ai">AI for Campus</option><option value="fintech">Student FinTech</option><option value="health">Health &amp; Wellbeing</option><option value="open">Open Innovation</option>
+              </select><p class="err" id="track-err"></p></div>
+          </div>
+          <div class="field"><label for="size">Team size</label>
+            <div class="seg" role="radiogroup" aria-label="Team size">
+              <label><input type="radio" name="size" value="2" checked /> 2</label><label><input type="radio" name="size" value="3" /> 3</label><label><input type="radio" name="size" value="4" /> 4</label>
+            </div></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Team leader</legend>
+          <div class="row-2">
+            <div class="field"><label for="leadName">Full name</label><input id="leadName" name="leadName" data-v="name" aria-describedby="leadName-err" autocomplete="name" /><p class="err" id="leadName-err"></p></div>
+            <div class="field"><label for="leadRoll">Roll number</label><input id="leadRoll" name="leadRoll" data-v="roll" placeholder="23BCON1234" aria-describedby="leadRoll-err" /><p class="err" id="leadRoll-err"></p></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" data-v="email" aria-describedby="email-err" autocomplete="email" /><p class="err" id="email-err"></p></div>
+            <div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" data-v="phone" placeholder="98xxxxxxxx" aria-describedby="phone-err" autocomplete="tel" /><p class="err" id="phone-err"></p></div>
+          </div>
+        </fieldset>
+
+        <fieldset data-members>
+          <legend>Other members</legend>
+          <!-- member rows are added by register.js to match the team size -->
+        </fieldset>
+
+        <fieldset>
+          <legend>Your idea</legend>
+          <div class="field"><label for="github">GitHub link <span class="muted">(optional)</span></label><input id="github" name="github" data-v="url" placeholder="https://github.com/your-team" aria-describedby="github-err" /><p class="err" id="github-err"></p></div>
+          <div class="field"><label for="abstract">Idea in short <span class="muted small" data-count>0/500</span></label><textarea id="abstract" name="abstract" rows="4" data-v="abstract" aria-describedby="abstract-err" placeholder="What problem, for whom, and how will you solve it?"></textarea><p class="err" id="abstract-err"></p></div>
+          <label class="check"><input type="checkbox" id="rules" name="rules" data-v="checked" aria-describedby="rules-err" /> I have read the rules and every member is a current college student.</label>
+          <p class="err" id="rules-err"></p>
+        </fieldset>
+        <button class="btn btn-primary btn-block" type="submit">Register team</button>
+      </form>
+
+      <section class="card success" data-success hidden tabindex="-1">
+        <span class="dk-sign">Daksh</span>
+        <h2>You're registered! 🎉</h2>
+        <p class="muted">Here's what we got. Daksh's team will email the leader before the hackathon.</p>
+        <dl data-summary-list></dl>
+        <button class="btn btn-ghost" data-again>Register another team</button>
+      </section>
+    </div>
+
+    <aside class="card side">
+      <h3>Before you register</h3>
+      <ul>
+        <li>2–4 members, all current students.</li>
+        <li>One registration per team (the leader fills it).</li>
+        <li>Roll numbers look like <span class="mono">23BCON1234</span>.</li>
+        <li>You can change your track until first check-in.</li>
+      </ul>
+      <p class="notice">Questions? Ask the organiser, <b>Daksh Gautam</b>, at the help desk on the day.</p>
+    </aside>
+  </main>
+  <script src="brand.js"></script>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedule | HackSprint '26 · Daksh Gautam</title>
+  <meta name="description" content="HackSprint '26 two-day schedule — Experiment 4 by Daksh Gautam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff5b1f'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body data-exp="4" data-exp-title="Multi-page Website · Forms & Validation" data-page="schedule">
+  <main class="wrap section">
+    <p class="dk-eyebrow">Schedule</p><h1>24 hours, minute by minute.</h1>
+    <div class="day-tabs" role="tablist" aria-label="Day" style="margin-top:22px">
+      <button role="tab" aria-selected="true" aria-controls="day1" id="tab1">Day 1 · Sat</button>
+      <button role="tab" aria-selected="false" aria-controls="day2" id="tab2">Day 2 · Sun</button>
+    </div>
+    <ol class="timeline" id="day1" role="tabpanel" aria-labelledby="tab1">
+      <li><time>08:00</time><h3>Check-in &amp; breakfast</h3><p>Collect ID cards and Wi-Fi details.</p></li>
+      <li><time>09:00</time><h3>Opening &amp; problem statements</h3><p>Track briefs and rules.</p></li>
+      <li><time>10:00</time><h3>Hacking starts</h3><p>The 24-hour clock begins.</p></li>
+      <li><time>14:00</time><h3>Mentor round 1</h3><p>Idea review with mentors.</p></li>
+      <li><time>21:00</time><h3>Mentor round 2</h3><p>Architecture and code review.</p></li>
+    </ol>
+    <ol class="timeline" id="day2" role="tabpanel" aria-labelledby="tab2" hidden>
+      <li><time>01:00</time><h3>Midnight snacks &amp; mini-game</h3><p>Take a break — 15 minutes, no laptops.</p></li>
+      <li><time>08:00</time><h3>Code freeze warning</h3><p>Two hours left. Push your code.</p></li>
+      <li><time>10:00</time><h3>Hacking ends</h3><p>Submit repo link and demo video.</p></li>
+      <li><time>11:00</time><h3>Demos &amp; judging</h3><p>3-minute pitch + 2-minute Q&amp;A.</p></li>
+      <li><time>14:00</time><h3>Results &amp; prizes</h3><p>Winners announced per track.</p></li>
+    </ol>
+    <p class="notice" style="margin-top:12px">Timings may move by a few minutes; check this page on the day.</p>
+  </main>
+  <script src="brand.js"></script>
+  <script type="module" src="js/site.js"></script>
+  <script src="js/tabs.js"></script>
+</body>
+</html>
